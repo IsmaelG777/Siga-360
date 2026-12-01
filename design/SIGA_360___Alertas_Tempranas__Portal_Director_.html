@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary":"#ffffff","on-secondary":"#ffffff","on-secondary-fixed-variant":"#005236","on-surface":"#0b1c30","secondary-container":"#6cf8bb","outline":"#757682","surface-container":"#e5eeff","on-primary":"#ffffff","outline-variant":"#c5c5d3","surface":"#f8f9ff","surface-container-low":"#eff4ff","on-tertiary-container":"#ef9900","primary-container":"#1e3a8a","on-surface-variant":"#444651","inverse-surface":"#213145","primary-fixed":"#dce1ff","on-background":"#0b1c30","on-secondary-fixed":"#002113","tertiary-fixed-dim":"#ffb95f","surface-dim":"#cbdbf5","on-error":"#ffffff","inverse-primary":"#b6c4ff","on-secondary-container":"#00714d","on-tertiary-fixed":"#2a1700","inverse-on-surface":"#eaf1ff","surface-container-highest":"#d3e4fe","tertiary-fixed":"#ffddb8","error-container":"#ffdad6","surface-container-high":"#dce9ff","on-primary-container":"#90a8ff","on-primary-fixed-variant":"#264191","primary-fixed-dim":"#b6c4ff","on-tertiary-fixed-variant":"#653e00","background":"#f8f9ff","on-primary-fixed":"#00164e","surface-tint":"#4059aa","surface-container-lowest":"#ffffff","secondary-fixed-dim":"#4edea3","on-error-container":"#93000a","surface-bright":"#f8f9ff","primary":"#00236f","tertiary":"#3e2400","surface-variant":"#d3e4fe","secondary":"#006c49","error":"#ba1a1a","tertiary-container":"#5c3800","secondary-fixed":"#6ffbbe"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"space-sm":"0.5rem","space-md":"1rem","margin":"1.5rem","gutter":"1.5rem","space-lg":"1.5rem","space-xl":"2rem","space-xs":"0.25rem"},fontFamily:{"display-lg":["Inter"],"label-lg":["Inter"],"headline-sm":["Inter"],"title-md":["Inter"],"headline-lg-mobile":["Inter"],"body-md":["Inter"],"body-sm":["Inter"],"headline-lg":["Inter"],"display-lg-mobile":["Inter"],"title-lg":["Inter"],"label-sm":["Inter"],"headline-md":["Inter"],"label-md":["Inter"],"body-lg":["Inter"]},fontSize:{"display-lg":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-lg":["14px",{lineHeight:"20px",fontWeight:"500"}],"headline-sm":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"title-md":["16px",{lineHeight:"24px",fontWeight:"600"}],"headline-lg-mobile":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-sm":["12px",{lineHeight:"18px",fontWeight:"400"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.015em",fontWeight:"600"}],"display-lg-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.02em",fontWeight:"700"}],"title-lg":["18px",{lineHeight:"26px",fontWeight:"600"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.02em",fontWeight:"600"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.01em",fontWeight:"500"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between"><div class="flex flex-col"><div class="px-6 pt-6 pb-5"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary font-headline-sm text-headline-sm">S</div><div class="flex flex-col"><span class="font-title-md text-title-md text-primary tracking-tight">SIGA 360</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Universidad Politécnica del Sur</span></div></div></div><div class="px-6 py-2"><div class="bg-surface-container-low rounded-xl p-3 flex items-center justify-between cursor-pointer hover:bg-surface-container transition-colors"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary">badge</span><div class="flex flex-col"><span class="font-label-sm text-label-sm text-on-surface-variant">Vista</span><span class="font-label-md text-label-md text-on-surface font-semibold">Director de Carrera</span></div></div><span class="material-symbols-outlined text-[18px] text-on-surface-variant">unfold_more</span></div></div><nav class="flex flex-col gap-1 px-4 mt-4" data-active-classes="bg-primary text-on-primary font-semibold shadow-sm"><a aria-current="page" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all bg-primary text-on-primary font-semibold shadow-sm" data-path="alertas-tempranas" href="#"><span class="material-symbols-outlined text-[20px]">warning</span><span>Alertas Tempranas</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="rendimiento-cohortes" href="#"><span class="material-symbols-outlined text-[20px]">stacked_bar_chart</span><span>Rendimiento Cohortes</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="retencion-y-matricula" href="#"><span class="material-symbols-outlined text-[20px]">trending_up</span><span>Retención y Matrícula</span></a></nav></div><div class="p-4 m-4 bg-surface-container-low rounded-xl"><div class="flex items-center gap-3 mb-3"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col overflow-hidden"><span class="font-label-md text-label-md text-on-surface truncate">Dra. Claudia Fuentes</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">Directora de Escuela de Ingeniería</span></div></div><a class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-surface-container-lowest text-error font-label-sm text-label-sm hover:bg-error-container hover:text-on-error-container transition-colors" data-path="login" href="#"><span class="material-symbols-outlined text-[16px]">logout</span><span>Cerrar sesión (SSO)</span></a></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8"><div class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant"><span class="hover:text-on-surface transition-colors cursor-pointer">Portal Director de Carrera</span><span class="material-symbols-outlined text-[14px]">chevron_right</span><span class="hover:text-on-surface transition-colors cursor-pointer">Universidad Politécnica del Sur</span><span class="material-symbols-outlined text-[14px]">chevron_right</span><span class="text-primary font-semibold">Alertas Tempranas</span></div><div class="flex items-center gap-4"><div class="px-3 py-1 rounded-full bg-surface-container-high text-primary font-label-md text-label-md flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">event_available</span><span>Período Académico 2026-I</span></div><button class="w-9 h-9 rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-16 px-8 py-8 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Page Header & Operational Actions -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6">
+<div class="flex items-start gap-4">
+<div class="w-14 h-14 rounded-2xl bg-primary text-on-primary flex items-center justify-center shrink-0 shadow-sm relative overflow-hidden">
+<div class="absolute -right-2 -bottom-2 w-8 h-8 rounded-full bg-secondary-container/20"></div>
+<span class="material-symbols-outlined text-[30px]" style="font-variation-settings: 'FILL' 1;">shield_with_heart</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-3">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Motor de Alertas Tempranas — Cohorte 1° Año (2026)</h1>
+<span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm uppercase tracking-wide">Monitoreo Activo</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl mt-1">
+          Monitoreo preventivo algorítmico diario para mitigación de deserción académica y apoyo tutorial oportuno.
+        </p>
+</div>
+</div>
+<!-- Actions & Sync Status -->
+<div class="flex flex-col sm:flex-row items-end sm:items-center gap-3 shrink-0">
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-container-high text-on-surface-variant font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="text-on-surface-variant font-medium">Última sincronización:</span>
+<span class="font-semibold text-on-surface">Hoy, 06:00 hrs</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container-high font-label-lg text-label-lg shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">table_view</span>
+<span>Exportar Reporte Directivo (Excel)</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+<span>Ejecutar Análisis Predictivo Ahora</span>
+</button>
+</div>
+</div>
+</div>
+<!-- KPI Metric Overview Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-error"></div>
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider block font-semibold">Total Alumnos en Riesgo (1° Año)</span>
+<div class="flex items-baseline gap-3 mt-2">
+<span class="font-display-lg text-display-lg text-on-surface tabular-nums">48</span>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> +4 esta semana
+            </span>
+</div>
+</div>
+<div class="w-11 h-11 rounded-xl bg-error-container/60 text-error flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">crisis_alert</span>
+</div>
+</div>
+<div class="mt-4 pt-4 bg-surface-container-low/50 -mx-6 -mb-6 px-6 py-3 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">11.2% de la cohorte de primer año (428 matriculados)</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">info</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-error"></div>
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider block font-semibold">Alertas por Inasistencia (&gt;20%)</span>
+<div class="flex items-baseline gap-3 mt-2">
+<span class="font-display-lg text-display-lg text-on-surface tabular-nums">31</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">
+              64.6% de los casos
+            </span>
+</div>
+</div>
+<div class="w-11 h-11 rounded-xl bg-surface-container text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">person_off</span>
+</div>
+</div>
+<div class="mt-4 pt-4 bg-surface-container-low/50 -mx-6 -mb-6 px-6 py-3 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Inasistencia crítica acumulada en asignaturas iniciales</span>
+<span class="px-2 py-0.5 rounded bg-surface text-on-surface font-label-sm text-label-sm">Cálculo / Álgebra</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-on-tertiary-container"></div>
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider block font-semibold">Alertas por Promedio (&lt;4.0)</span>
+<div class="flex items-baseline gap-3 mt-2">
+<span class="font-display-lg text-display-lg text-on-surface tabular-nums">24</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm font-semibold">
+              50.0% de los casos
+            </span>
+</div>
+</div>
+<div class="w-11 h-11 rounded-xl bg-tertiary-fixed/60 text-on-tertiary-fixed-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">trending_down</span>
+</div>
+</div>
+<div class="mt-4 pt-4 bg-surface-container-low/50 -mx-6 -mb-6 px-6 py-3 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">7 alumnos comparten <strong class="text-on-surface font-semibold">doble factor de riesgo</strong></span>
+<span class="w-2.5 h-2.5 rounded-full bg-on-tertiary-container"></span>
+</div>
+</div>
+</div>
+<!-- Search & Filter Controls -->
+<div class="bg-surface-container-lowest rounded-2xl p-5 shadow-sm mb-6 flex flex-col gap-4">
+<!-- Top Filter Row: Search & Dropdowns -->
+<div class="flex flex-col lg:flex-row items-center gap-3">
+<div class="relative w-full lg:flex-1">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface placeholder:text-on-surface-variant font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary transition-all" placeholder="Buscar estudiante por nombre, RUT o correo institucional..." type="text"/>
+</div>
+<div class="flex flex-wrap sm:flex-nowrap items-center gap-3 w-full lg:w-auto">
+<div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-container-low text-on-surface text-label-md font-label-md cursor-pointer hover:bg-surface-container transition-colors shrink-0">
+<span class="material-symbols-outlined text-[16px] text-primary">school</span>
+<span>Carrera: <strong>Todas las Ingenierías</strong></span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant ml-1">expand_more</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-container-low text-on-surface text-label-md font-label-md cursor-pointer hover:bg-surface-container transition-colors shrink-0">
+<span class="material-symbols-outlined text-[16px] text-error">priority_high</span>
+<span>Nivel de Urgencia: <strong>Todos</strong></span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant ml-1">expand_more</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-container-low text-on-surface text-label-md font-label-md cursor-pointer hover:bg-surface-container transition-colors shrink-0">
+<span class="material-symbols-outlined text-[16px] text-secondary">mail</span>
+<span>Estado de Notificación: <strong>Todos</strong></span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant ml-1">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Filter Pills / Badges Row -->
+<div class="flex flex-wrap items-center gap-2 pt-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mr-2 font-semibold">Filtros Rápidos:</span>
+<button class="px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-semibold shadow-xs flex items-center gap-1.5" type="button">
+<span>Todas las alertas</span>
+<span class="px-1.5 py-0.2 rounded-full bg-on-primary/20 text-on-primary text-[10px]">48</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label-sm text-label-sm transition-colors flex items-center gap-1.5" type="button">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>Inasistencia crítica (&gt;20%)</span>
+<span class="text-on-surface-variant">(31)</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label-sm text-label-sm transition-colors flex items-center gap-1.5" type="button">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+<span>Promedio insuficiente (&lt;4.0)</span>
+<span class="text-on-surface-variant">(24)</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label-sm text-label-sm transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[14px] text-error">warning</span>
+<span class="font-medium text-error">Doble Factor de Riesgo</span>
+<span class="px-1.5 py-0.2 rounded-full bg-error-container text-on-error-container font-bold text-[10px]">7</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label-sm text-label-sm transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[14px] text-secondary">pending_actions</span>
+<span>Pendiente de Intervención</span>
+<span class="text-on-surface-variant">(12)</span>
+</button>
+</div>
+</div>
+<!-- Main Alerts Data Table Card -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden mb-6">
+<div class="px-6 py-4 bg-surface-container-low/40 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="font-title-md text-title-md text-primary">Matriz Diaria de Riesgo Académico</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-highest text-primary font-label-sm text-label-sm font-semibold">Algoritmo Predictivo V3.4</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-error"></span> Urgencia Alta</span>
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-on-tertiary-container"></span> Urgencia Media</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3 px-4 text-center w-12 font-semibold">#</th>
+<th class="py-3 px-5 font-semibold">Estudiante (1° Año)</th>
+<th class="py-3 px-4 font-semibold">Carrera</th>
+<th class="py-3 px-4 font-semibold">Motivo de Alerta</th>
+<th class="py-3 px-4 font-semibold">Asignatura Crítica</th>
+<th class="py-3 px-4 font-semibold">Fecha Detección</th>
+<th class="py-3 px-4 font-semibold">Notificación</th>
+<th class="py-3 px-5 text-right font-semibold">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-md text-body-md text-on-surface">
+<!-- Row 1: Doble Riesgo Crítico -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-4 px-4 text-center font-label-sm text-label-sm text-on-surface-variant tabular-nums">01</td>
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-error-container text-on-error-container font-title-md text-title-md flex items-center justify-center shrink-0">
+                  CA
+                </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface truncate">Camila Aguilera Paredes</span>
+<span class="material-symbols-outlined text-[16px] text-error" title="Doble factor de riesgo activo">flag</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">21.849.201-3</span>
+<span class="font-label-sm text-label-sm text-primary/80 truncate">c.aguilera@alumnos.upsur.cl</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="font-label-md text-label-md text-on-surface font-medium block">Ing. Civil Informática</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Plan 2024 · Diurno</span>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-col gap-1.5 items-start">
+<span class="px-2.5 py-1 rounded-md bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold flex items-center gap-1 tabular-nums">
+<span class="material-symbols-outlined text-[13px]">person_off</span> Inasistencia 28%
+                </span>
+<span class="px-2.5 py-1 rounded-md bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm font-semibold flex items-center gap-1 tabular-nums">
+<span class="material-symbols-outlined text-[13px]">assignment_late</span> Promedio 3.1
+                </span>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-primary">MAT-101</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Cálculo Diferencial</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sección 2 · Prof. R. Valdés</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-col tabular-nums">
+<span class="font-label-md text-label-md text-on-surface font-medium">25 Mar 2026</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">06:15 hrs</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[15px] text-secondary">mark_email_read</span>
+<span>Push + Correo enviado (Apertura confirmada)</span>
+</span>
+</td>
+<td class="py-4 px-5 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-primary font-label-sm text-label-sm font-semibold transition-colors" type="button">
+                  Ficha
+                </button>
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-sm text-label-sm font-medium transition-colors" type="button">
+                  Derivar CARA
+                </button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Inasistencia Crítica -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-4 px-4 text-center font-label-sm text-label-sm text-on-surface-variant tabular-nums">02</td>
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-primary font-title-md text-title-md flex items-center justify-center shrink-0">
+                  BM
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface truncate">Benjamín Morales Soto</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">21.902.544-K</span>
+<span class="font-label-sm text-label-sm text-primary/80 truncate">b.morales@alumnos.upsur.cl</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="font-label-md text-label-md text-on-surface font-medium block">Ing. Civil Industrial</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Plan 2024 · Diurno</span>
+</td>
+<td class="py-4 px-4">
+<span class="px-2.5 py-1 rounded-md bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold inline-flex items-center gap-1 tabular-nums">
+<span class="material-symbols-outlined text-[13px]">person_off</span> Inasistencia 26%
+              </span>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-primary">FIS-100</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Física Mecánica</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sección 1 · Prof. M. Lagos</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-col tabular-nums">
+<span class="font-label-md text-label-md text-on-surface font-medium">25 Mar 2026</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">06:15 hrs</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[15px]">event</span>
+<span>Citación a Tutoría agendada</span>
+</span>
+</td>
+<td class="py-4 px-5 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-primary font-label-sm text-label-sm font-semibold transition-colors" type="button">
+                  Ficha
+                </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm font-medium transition-colors" type="button">
+                  Ver Cita
+                </button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Promedio Insuficiente -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-4 px-4 text-center font-label-sm text-label-sm text-on-surface-variant tabular-nums">03</td>
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed text-tertiary font-title-md text-title-md flex items-center justify-center shrink-0">
+                  VI
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface truncate">Valentina Iturra Gómez</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">22.014.887-2</span>
+<span class="font-label-sm text-label-sm text-primary/80 truncate">v.iturra@alumnos.upsur.cl</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="font-label-md text-label-md text-on-surface font-medium block">Ing. Comercial</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Plan 2025 · Diurno</span>
+</td>
+<td class="py-4 px-4">
+<span class="px-2.5 py-1 rounded-md bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm font-semibold inline-flex items-center gap-1 tabular-nums">
+<span class="material-symbols-outlined text-[13px]">assignment_late</span> Promedio 3.2
+              </span>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-primary">ECO-101</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Introducción a la Economía</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sección 3 · Prof. G. Bravo</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-col tabular-nums">
+<span class="font-label-md text-label-md text-on-surface font-medium">24 Mar 2026</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">06:15 hrs</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[15px] text-secondary">outgoing_mail</span>
+<span>Correo Enviado</span>
+</span>
+</td>
+<td class="py-4 px-5 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-primary font-label-sm text-label-sm font-semibold transition-colors" type="button">
+                  Ficha
+                </button>
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-sm text-label-sm font-medium transition-colors" type="button">
+                  Derivar CARA
+                </button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Doble Riesgo -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-4 px-4 text-center font-label-sm text-label-sm text-on-surface-variant tabular-nums">04</td>
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-error-container text-on-error-container font-title-md text-title-md flex items-center justify-center shrink-0">
+                  ME
+                </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface truncate">Matías Espinoza Cárdenas</span>
+<span class="material-symbols-outlined text-[16px] text-error" title="Doble factor de riesgo">flag</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">21.773.119-8</span>
+<span class="font-label-sm text-label-sm text-primary/80 truncate">m.espinoza@alumnos.upsur.cl</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="font-label-md text-label-md text-on-surface font-medium block">Ing. Civil en Obras</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Plan 2023 · Diurno</span>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-col gap-1.5 items-start">
+<span class="px-2.5 py-1 rounded-md bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold flex items-center gap-1 tabular-nums">
+<span class="material-symbols-outlined text-[13px]">person_off</span> Inasistencia 24%
+                </span>
+<span class="px-2.5 py-1 rounded-md bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm font-semibold flex items-center gap-1 tabular-nums">
+<span class="material-symbols-outlined text-[13px]">assignment_late</span> Promedio 3.4
+                </span>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-primary">MAT-102</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Álgebra Lineal</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sección 1 · Prof. A. Rivas</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-col tabular-nums">
+<span class="font-label-md text-label-md text-on-surface font-medium">24 Mar 2026</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">06:15 hrs</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed/60 text-on-tertiary-fixed-variant font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[15px]">forward_to_inbox</span>
+<span>Push enviado (Sin lectura)</span>
+</span>
+</td>
+<td class="py-4 px-5 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-primary font-label-sm text-label-sm font-semibold transition-colors" type="button">
+                  Ficha
+                </button>
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-sm text-label-sm font-medium transition-colors" type="button">
+                  Derivar CARA
+                </button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Programación -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-4 px-4 text-center font-label-sm text-label-sm text-on-surface-variant tabular-nums">05</td>
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-primary font-title-md text-title-md flex items-center justify-center shrink-0">
+                  FR
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface truncate">Francisca Rojas Toledo</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">22.189.432-1</span>
+<span class="font-label-sm text-label-sm text-primary/80 truncate">f.rojas@alumnos.upsur.cl</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="font-label-md text-label-md text-on-surface font-medium block">Ing. Civil Informática</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Plan 2024 · Diurno</span>
+</td>
+<td class="py-4 px-4">
+<span class="px-2.5 py-1 rounded-md bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold inline-flex items-center gap-1 tabular-nums">
+<span class="material-symbols-outlined text-[13px]">person_off</span> Inasistencia 22%
+              </span>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-primary">INF-101</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Intro a la Programación</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sección 2 · Prof. D. Miranda</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-col tabular-nums">
+<span class="font-label-md text-label-md text-on-surface font-medium">24 Mar 2026</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">06:15 hrs</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[15px] text-secondary">mark_email_read</span>
+<span>Push + Correo enviado (Apertura confirmada)</span>
+</span>
+</td>
+<td class="py-4 px-5 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-primary font-label-sm text-label-sm font-semibold transition-colors" type="button">
+                  Ficha
+                </button>
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-sm text-label-sm font-medium transition-colors" type="button">
+                  Derivar CARA
+                </button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6: Cálculo I Nota Crítica -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-4 px-4 text-center font-label-sm text-label-sm text-on-surface-variant tabular-nums">06</td>
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed text-tertiary font-title-md text-title-md flex items-center justify-center shrink-0">
+                  JS
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface truncate">Joaquín Silva Navarro</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">21.654.908-5</span>
+<span class="font-label-sm text-label-sm text-primary/80 truncate">j.silva@alumnos.upsur.cl</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="font-label-md text-label-md text-on-surface font-medium block">Ing. Civil Industrial</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Plan 2024 · Diurno</span>
+</td>
+<td class="py-4 px-4">
+<span class="px-2.5 py-1 rounded-md bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm font-semibold inline-flex items-center gap-1 tabular-nums">
+<span class="material-symbols-outlined text-[13px]">assignment_late</span> Promedio 2.9
+              </span>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-primary">MAT-101</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Cálculo Diferencial</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sección 4 · Prof. S. Pardo</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-col tabular-nums">
+<span class="font-label-md text-label-md text-on-surface font-medium">23 Mar 2026</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">06:15 hrs</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[15px]">event</span>
+<span>Citación a Tutoría agendada</span>
+</span>
+</td>
+<td class="py-4 px-5 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-primary font-label-sm text-label-sm font-semibold transition-colors" type="button">
+                  Ficha
+                </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm font-medium transition-colors" type="button">
+                  Ver Cita
+                </button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 7: Inasistencia Química/Física -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-4 px-4 text-center font-label-sm text-label-sm text-on-surface-variant tabular-nums">07</td>
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface font-title-md text-title-md flex items-center justify-center shrink-0">
+                  IC
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface truncate">Ignacia Castro Mellado</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">22.091.240-4</span>
+<span class="font-label-sm text-label-sm text-primary/80 truncate">i.castro@alumnos.upsur.cl</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="font-label-md text-label-md text-on-surface font-medium block">Ing. Civil en Obras</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Plan 2023 · Diurno</span>
+</td>
+<td class="py-4 px-4">
+<span class="px-2.5 py-1 rounded-md bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold inline-flex items-center gap-1 tabular-nums">
+<span class="material-symbols-outlined text-[13px]">person_off</span> Inasistencia 21%
+              </span>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-primary">QMA-101</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Química General p/ Ingeniería</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sección 2 · Dra. H. Bustos</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-col tabular-nums">
+<span class="font-label-md text-label-md text-on-surface font-medium">23 Mar 2026</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">06:15 hrs</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[15px] text-secondary">outgoing_mail</span>
+<span>Correo Enviado</span>
+</span>
+</td>
+<td class="py-4 px-5 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-primary font-label-sm text-label-sm font-semibold transition-colors" type="button">
+                  Ficha
+                </button>
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-sm text-label-sm font-medium transition-colors" type="button">
+                  Derivar CARA
+                </button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 8: Doble Riesgo Álgebra -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-4 px-4 text-center font-label-sm text-label-sm text-on-surface-variant tabular-nums">08</td>
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-error-container text-on-error-container font-title-md text-title-md flex items-center justify-center shrink-0">
+                  EP
+                </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface truncate">Esteban Pincheira Loyola</span>
+<span class="material-symbols-outlined text-[16px] text-error" title="Doble factor de riesgo">flag</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">21.804.312-9</span>
+<span class="font-label-sm text-label-sm text-primary/80 truncate">e.pincheira@alumnos.upsur.cl</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="font-label-md text-label-md text-on-surface font-medium block">Ing. Comercial</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Plan 2025 · Diurno</span>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-col gap-1.5 items-start">
+<span class="px-2.5 py-1 rounded-md bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold flex items-center gap-1 tabular-nums">
+<span class="material-symbols-outlined text-[13px]">person_off</span> Inasistencia 29%
+                </span>
+<span class="px-2.5 py-1 rounded-md bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm font-semibold flex items-center gap-1 tabular-nums">
+<span class="material-symbols-outlined text-[13px]">assignment_late</span> Promedio 3.0
+                </span>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-primary">MAT-102</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Álgebra Lineal</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sección 3 · Prof. L. Donoso</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-col tabular-nums">
+<span class="font-label-md text-label-md text-on-surface font-medium">23 Mar 2026</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">06:15 hrs</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed/60 text-on-tertiary-fixed-variant font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[15px]">forward_to_inbox</span>
+<span>Push enviado (Sin lectura)</span>
+</span>
+</td>
+<td class="py-4 px-5 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-primary font-label-sm text-label-sm font-semibold transition-colors" type="button">
+                  Ficha
+                </button>
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-sm text-label-sm font-medium transition-colors" type="button">
+                  Derivar CARA
+                </button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Controls -->
+<div class="px-6 py-4 bg-surface-container-low/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">
+        Mostrando <strong class="text-on-surface font-semibold">8</strong> de <strong class="text-on-surface font-semibold">48</strong> estudiantes en alerta de primer año
+      </div>
+<div class="flex items-center gap-1.5">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant/50 font-label-sm text-label-sm flex items-center gap-1 cursor-not-allowed" disabled="" type="button">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+<span>Anterior</span>
+</button>
+<div class="flex items-center gap-1 mx-1">
+<button class="w-8 h-8 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-semibold flex items-center justify-center" type="button">1</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container font-label-sm text-label-sm flex items-center justify-center transition-colors" type="button">2</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container font-label-sm text-label-sm flex items-center justify-center transition-colors" type="button">3</button>
+<span class="w-8 h-8 flex items-center justify-center text-on-surface-variant font-label-sm text-label-sm">...</span>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container font-label-sm text-label-sm flex items-center justify-center transition-colors" type="button">6</button>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm flex items-center gap-1 transition-colors" type="button">
+<span>Siguiente</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Institutional Protocol Info Card Banner -->
+<div class="bg-surface-container-low rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">gavel</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md text-primary">Protocolo Institucional de Retención y Alerta Temprana</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-primary font-label-sm text-label-sm font-semibold">Ley N° 21.091</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 max-w-4xl">
+          Los estudiantes detectados con más de 2 alertas consecutivas son derivados automáticamente a la <strong class="text-on-surface font-semibold">Unidad de Acompañamiento Estudiantil (UAE)</strong> y al Centro de Rendimiento Académico (CARA). La intervención temprana en las primeras 4 semanas reduce el riesgo de deserción en un 38%.
+        </p>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0 w-full md:w-auto justify-end">
+<button class="w-full md:w-auto px-4 py-2.5 rounded-xl bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg font-semibold shadow-sm transition-all flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span>Gestionar Protocolo de Derivación</span>
+</button>
+</div>
+</div>
+</div></main></div></body></html>

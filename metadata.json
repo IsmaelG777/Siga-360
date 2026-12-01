@@ -1,0 +1,6 @@
+{
+  "name": "SIGA 360 — Universidad Politécnica del Sur",
+  "description": "Sistema Integrado de Gestión Académica 360: SSO institucional, inscripción de asignaturas, certificados digitales, asistencia docente, actas de calificaciones y alertas tempranas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
