@@ -34,6 +34,7 @@ const ROLE_PROFILE: Record<
     initials: 'CM',
     navItems: [
       { path: 'inscripcion-de-ramos', label: 'Inscripción de Ramos', icon: 'menu_book' },
+      { path: 'simulador-de-horarios', label: 'Simulador de Horarios', icon: 'calendar_month' },
       { path: 'certificados-digitales', label: 'Certificados Digitales', icon: 'workspace_premium' },
     ],
   },
@@ -45,6 +46,7 @@ const ROLE_PROFILE: Record<
     initials: 'RM',
     navItems: [
       { path: 'asistencia-diaria', label: 'Asistencia Diaria', icon: 'fact_check' },
+      { path: 'asistencia-offline', label: 'Asistencia Offline', icon: 'cloud_off' },
       { path: 'actas-de-calificaciones', label: 'Actas de Calificaciones', icon: 'assignment_turned_in' },
     ],
   },
@@ -56,20 +58,41 @@ const ROLE_PROFILE: Record<
     initials: 'CF',
     navItems: [
       { path: 'alertas-tempranas', label: 'Alertas Tempranas', icon: 'warning' },
+      { path: 'seguimiento-alertas', label: 'Seguimiento de Alertas', icon: 'diversity_3' },
       { path: 'rendimiento-cohortes', label: 'Rendimiento Cohortes', icon: 'stacked_bar_chart' },
-      { path: 'retencion-y-matricula', label: 'Retención y Matrícula', icon: 'trending_up' },
+      { path: 'retencion-y-matricula', label: 'Reportes de Retención', icon: 'assessment' },
+    ],
+  },
+  admin: {
+    vistaLabel: 'Admin TI',
+    portalTitle: 'Consola TI',
+    userName: 'Admin. TI',
+    userSubtitle: 'Infraestructura · UPS-PROD-01',
+    initials: 'TI',
+    navItems: [
+      { path: 'monitoreo-cloud', label: 'Monitoreo Cloud', icon: 'cloud_queue' },
+      { path: 'logs-auditoria-worm', label: 'Logs Auditoría WORM', icon: 'history_edu' },
+      { path: 'seguridad-y-accesos', label: 'Seguridad y Accesos', icon: 'shield_lock' },
+      { path: 'configuracion-ti', label: 'Configuración TI', icon: 'settings' },
     ],
   },
 };
 
 const PATH_TITLES: Record<NavPath, string> = {
   'inscripcion-de-ramos': 'Inscripción de Asignaturas — 2026-2',
+  'simulador-de-horarios': 'Simulador de Horarios',
   'certificados-digitales': 'Certificados Digitales',
   'asistencia-diaria': 'Control de Asistencia Docente',
+  'asistencia-offline': 'Registro de Asistencia Offline',
   'actas-de-calificaciones': 'Actas de Calificaciones',
   'alertas-tempranas': 'Alertas Tempranas',
+  'seguimiento-alertas': 'Seguimiento de Alertas Tempranas',
   'rendimiento-cohortes': 'Rendimiento Cohortes',
-  'retencion-y-matricula': 'Retención y Matrícula',
+  'retencion-y-matricula': 'Dashboard de Retención y Reprobación',
+  'monitoreo-cloud': 'Consola de Monitoreo Cloud y WORM',
+  'logs-auditoria-worm': 'Logs de Auditoría WORM',
+  'seguridad-y-accesos': 'Seguridad y Accesos',
+  'configuracion-ti': 'Configuración TI',
 };
 
 export const DashboardShell: React.FC<DashboardShellProps> = ({
@@ -134,7 +157,7 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
 
           {roleMenuOpen && (
             <div className="absolute left-4 right-4 top-full mt-1.5 bg-white rounded-xl shadow-lg border border-slate-200 py-1.5 z-50">
-              {(['student', 'faculty', 'director'] as UserRole[]).map((r) => (
+              {(['student', 'faculty', 'director', 'admin'] as UserRole[]).map((r) => (
                 <button
                   key={r}
                   type="button"

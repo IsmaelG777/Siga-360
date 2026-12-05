@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIGA 360 - Dashboard de Retención y Tasas de Reprobación</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-on-surface": "#eaf1ff",
+            "surface-container-high": "#dce9ff",
+            "secondary-container": "#6cf8bb",
+            "outline": "#757682",
+            "primary": "#00236f",
+            "error-container": "#ffdad6",
+            "inverse-primary": "#b6c4ff",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#cbdbf5",
+            "on-surface": "#0b1c30",
+            "surface": "#f8f9ff",
+            "secondary-fixed-dim": "#4edea3",
+            "inverse-surface": "#213145",
+            "secondary": "#006c49",
+            "surface-container-low": "#eff4ff",
+            "on-primary": "#ffffff",
+            "surface-bright": "#f8f9ff",
+            "primary-fixed": "#dce1ff",
+            "tertiary-fixed": "#ffddb8",
+            "on-tertiary-container": "#ef9900",
+            "outline-variant": "#c5c5d3",
+            "on-error-container": "#93000a",
+            "on-surface-variant": "#444651",
+            "on-tertiary-fixed-variant": "#653e00",
+            "on-secondary-container": "#00714d",
+            "surface-container": "#e5eeff",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed-variant": "#264191",
+            "on-primary-container": "#90a8ff",
+            "on-secondary-fixed-variant": "#005236",
+            "tertiary-fixed-dim": "#ffb95f",
+            "on-tertiary": "#ffffff",
+            "surface-tint": "#4059aa",
+            "on-background": "#0b1c30",
+            "secondary-fixed": "#6ffbbe",
+            "surface-variant": "#d3e4fe",
+            "on-tertiary-fixed": "#2a1700",
+            "background": "#f8f9ff",
+            "tertiary": "#3e2400",
+            "on-secondary-fixed": "#002113",
+            "on-primary-fixed": "#00164e",
+            "error": "#ba1a1a",
+            "tertiary-container": "#5c3800",
+            "on-error": "#ffffff",
+            "surface-container-highest": "#d3e4fe",
+            "primary-container": "#1e3a8a",
+            "primary-fixed-dim": "#b6c4ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Inter"],
+            "display-lg-mobile": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "title-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "display-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg-mobile": ["Inter"]
+          },
+          "fontSize": {
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen">
+<header class="fixed top-0 left-0 right-0 z-30 bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center w-full px-6 h-16 max-w-7xl mx-auto">
+<div class="flex items-center gap-8">
+<a class="font-title-lg text-title-lg text-primary dark:text-inverse-primary font-bold tracking-tight flex items-center gap-2.5" href="#">
+<span class="w-8 h-8 rounded-xl bg-primary-container text-on-primary flex items-center justify-center font-label-lg text-label-lg font-bold">S</span>
+<span>SIGA 360</span>
+</a>
+<nav class="hidden md:flex items-center gap-2">
+<a class="px-3 py-2 rounded-xl font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">Inicio</a>
+<a class="px-3 py-2 rounded-xl font-label-lg text-label-lg text-primary dark:text-inverse-primary font-semibold hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors duration-150" href="#">Reportes de Retención</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label-md text-label-md text-on-surface-variant tabular-nums">
+          Período: 2024-2
+        </span>
+<button aria-label="Notificaciones" class="relative p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span>
+</button>
+<div class="flex items-center gap-3 pl-2 border-l border-outline-variant">
+<img alt="Directora de Carrera" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-alt="Corporate executive portrait of a female academic program director in her forties wearing a tailored navy blue blazer and crisp white blouse, standing in a bright, minimalist university office with soft natural daylight, clean light-mode aesthetic, calm and authoritative expression, subtle depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCChIb_85BWHuLstczXVHX8TjqVXG1UV0289wcl3jDb0iWjXQASPnQZwN2wpTQiXbok1k-SffH-cgljNGG46BGHHOiNMRownICYP3ClrBLSd8SdHh_8Q8g2i5NfHU_WILQnvzpqM5MuCiIuIJg0XPCJrJ4sjxfuDJsCP-EuiLVsK2_GM7ubVTV2BKFWCDp5G_C6QkEcBaP6lSD1mqjgGkudd6T3nnjnVYSnLBVNDPI"/>
+</div>
+</div>
+</div>
+</header>
+<aside class="hidden lg:flex docked fixed left-0 top-16 bottom-0 w-64 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline z-20">
+<div class="flex flex-col justify-between h-full py-6 px-4 w-full">
+<div class="space-y-6">
+<div class="flex items-center gap-3 px-2 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant">
+<img alt="Directora de Carrera" class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0" data-alt="Corporate executive portrait of a female academic program director in her forties wearing a tailored navy blue blazer and crisp white blouse, standing in a bright, minimalist university office with soft natural daylight, clean light-mode aesthetic, calm and authoritative expression, subtle depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7J78n02b0oUkvYk2-PEh1h35CUZz__zt-I172l8sZJSmNQ3tOlIKjr6RToFS1ksHhzgGLjt7gKNvlaM9x44ic_17WVrXcsSFp6hntdwL7UW_PdK_tdPsdx9k2ZuBBQ1E1JRwKv-BsM2LoXMkjC1O3sjY1crSYLZBIsGFwhSf-pb0_7G83ZzSGkwcRFYglJA1qAWi0LaVfyTXAa8irIxhpG0pYNU4Rtc8aXkTJ0-w"/>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">Directora de Carrera</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Universidad Politécnica del Sur</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 py-2.5 pr-3 pl-3.5 rounded-r-xl font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+<span>Alertas Tempranas</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 pl-3.5 rounded-r-xl font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span>Resumen Académico</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 pl-3.5 rounded-r-xl font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">supervisor_account</span>
+<span>Gestión de Tutorías</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 pl-3 rounded-r-xl font-label-lg text-label-lg text-primary dark:text-inverse-primary font-semibold border-l-2 border-primary dark:border-inverse-primary bg-surface-container-low hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">assessment</span>
+<span>Reportes de Retención</span>
+</a>
+</nav>
+</div>
+<div class="px-3 py-3 rounded-xl bg-surface-container-low border border-outline-variant">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Actualización de Datos</p>
+<p class="font-body-sm text-body-sm text-on-surface mt-0.5 tabular-nums">Sincronizado hoy, 08:30 hrs</p>
+</div>
+</div>
+</aside>
+<main class="pt-16 lg:pl-64 min-h-screen">
+<div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 space-y-6">
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 space-y-5">
+<div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+<div class="space-y-1">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Dashboard de Retención y Tasas de Reprobación</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Universidad Politécnica del Sur · Dirección de Carrera · Análisis ejecutivo de permanencia y rendimiento académico</p>
+</div>
+<div class="flex flex-wrap items-center gap-3 shrink-0">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant font-label-lg text-label-lg text-on-surface hover:bg-surface-container-low transition-colors duration-150" id="btn-export-excel" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">table_view</span>
+<span>Exportar a Excel</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary-container font-label-lg text-label-lg text-on-primary hover:bg-primary transition-colors duration-150" id="btn-export-pdf" type="button">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>Exportar a PDF</span>
+</button>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant grid grid-cols-1 md:grid-cols-3 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="filter-cohorte">Cohorte (Año de ingreso)</label>
+<select class="w-full rounded-xl bg-surface-container-lowest border border-outline-variant font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container tabular-nums" id="filter-cohorte">
+<option selected="" value="2026">2026 (Cohorte Actual)</option>
+<option value="2025">2025</option>
+<option value="2024">2024</option>
+<option value="2023">2023</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="filter-carrera">Carrera</label>
+<select class="w-full rounded-xl bg-surface-container-lowest border border-outline-variant font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="filter-carrera">
+<option selected="" value="ici">Ing. Civil Informática</option>
+<option value="icind">Ing. Civil Industrial</option>
+<option value="icom">Ing. Comercial</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="filter-asignatura">Asignatura</label>
+<select class="w-full rounded-xl bg-surface-container-lowest border border-outline-variant font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="filter-asignatura">
+<option selected="" value="all">Todas las asignaturas</option>
+<option value="MAT-101">MAT-101 Cálculo Diferencial</option>
+<option value="INF-102">INF-102 Programación I</option>
+<option value="FIS-101">FIS-101 Mecánica Clásica</option>
+<option value="INF-302">INF-302 Ing. de Requisitos</option>
+<option value="MAT-204">MAT-204 Estadística Aplicada</option>
+</select>
+</div>
+</div>
+</section>
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface-variant">Tasa de Retención 1° Año</span>
+<span class="w-9 h-9 rounded-xl bg-surface-container-low text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+</span>
+</div>
+<div>
+<p class="font-display-lg text-display-lg text-on-surface tabular-nums">84.2%</p>
+<div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-secondary-fixed/50 text-on-secondary-fixed-variant font-label-md text-label-md tabular-nums">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+<span>+2.4% vs cohorte anterior</span>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface-variant">Tasa de Aprobación Global</span>
+<span class="w-9 h-9 rounded-xl bg-surface-container-low text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</span>
+</div>
+<div>
+<p class="font-display-lg text-display-lg text-on-surface tabular-nums">78.6%</p>
+<div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-secondary-fixed/50 text-on-secondary-fixed-variant font-label-md text-label-md tabular-nums">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+<span>+1.8% vs período anterior</span>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface-variant">Alumnos en Riesgo Activo</span>
+<span class="w-9 h-9 rounded-xl bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+</span>
+</div>
+<div>
+<p class="font-display-lg text-display-lg text-error tabular-nums">14</p>
+<div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-error-container/70 text-on-error-container font-label-md text-label-md">
+<span>Requiere intervención prioritaria</span>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface-variant">Tutorías Derivadas</span>
+<span class="w-9 h-9 rounded-xl bg-surface-container-low text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">supervisor_account</span>
+</span>
+</div>
+<div>
+<p class="font-display-lg text-display-lg text-on-surface tabular-nums">28</p>
+<p class="mt-2 font-body-sm text-body-sm text-on-surface-variant tabular-nums">19 en seguimiento activo · 9 completadas</p>
+</div>
+</article>
+</section>
+<section class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between space-y-6">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Aprobación vs. Reprobación por Asignatura</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Comparativa porcentual de asignaturas críticas del plan de estudios</p>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-sm bg-primary-container inline-block"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Aprobación</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-sm bg-error inline-block"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Reprobación</span>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<div class="space-y-1.5">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="font-medium text-on-surface tabular-nums">MAT-101 Cálculo Diferencial</span>
+<span class="text-on-surface-variant tabular-nums">68% / 32%</span>
+</div>
+<div class="w-full h-6 bg-surface-container-low rounded-lg overflow-hidden flex border border-outline-variant">
+<div class="bg-primary-container h-full flex items-center justify-end pr-2 font-label-sm text-label-sm text-on-primary tabular-nums" style="width: 68%;">68%</div>
+<div class="bg-error h-full flex items-center justify-start pl-2 font-label-sm text-label-sm text-on-error tabular-nums" style="width: 32%;">32%</div>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="font-medium text-on-surface tabular-nums">INF-102 Programación I</span>
+<span class="text-on-surface-variant tabular-nums">81% / 19%</span>
+</div>
+<div class="w-full h-6 bg-surface-container-low rounded-lg overflow-hidden flex border border-outline-variant">
+<div class="bg-primary-container h-full flex items-center justify-end pr-2 font-label-sm text-label-sm text-on-primary tabular-nums" style="width: 81%;">81%</div>
+<div class="bg-error h-full flex items-center justify-start pl-2 font-label-sm text-label-sm text-on-error tabular-nums" style="width: 19%;">19%</div>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="font-medium text-on-surface tabular-nums">FIS-101 Mecánica Clásica</span>
+<span class="text-on-surface-variant tabular-nums">64% / 36%</span>
+</div>
+<div class="w-full h-6 bg-surface-container-low rounded-lg overflow-hidden flex border border-outline-variant">
+<div class="bg-primary-container h-full flex items-center justify-end pr-2 font-label-sm text-label-sm text-on-primary tabular-nums" style="width: 64%;">64%</div>
+<div class="bg-error h-full flex items-center justify-start pl-2 font-label-sm text-label-sm text-on-error tabular-nums" style="width: 36%;">36%</div>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="font-medium text-on-surface tabular-nums">INF-302 Ing. de Requisitos</span>
+<span class="text-on-surface-variant tabular-nums">89% / 11%</span>
+</div>
+<div class="w-full h-6 bg-surface-container-low rounded-lg overflow-hidden flex border border-outline-variant">
+<div class="bg-primary-container h-full flex items-center justify-end pr-2 font-label-sm text-label-sm text-on-primary tabular-nums" style="width: 89%;">89%</div>
+<div class="bg-error h-full flex items-center justify-start pl-2 font-label-sm text-label-sm text-on-error tabular-nums" style="width: 11%;">11%</div>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="font-medium text-on-surface tabular-nums">MAT-204 Estadística Aplicada</span>
+<span class="text-on-surface-variant tabular-nums">75% / 25%</span>
+</div>
+<div class="w-full h-6 bg-surface-container-low rounded-lg overflow-hidden flex border border-outline-variant">
+<div class="bg-primary-container h-full flex items-center justify-end pr-2 font-label-sm text-label-sm text-on-primary tabular-nums" style="width: 75%;">75%</div>
+<div class="bg-error h-full flex items-center justify-start pl-2 font-label-sm text-label-sm text-on-error tabular-nums" style="width: 25%;">25%</div>
+</div>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant tabular-nums">
+<span>0%</span>
+<span>25%</span>
+<span>50%</span>
+<span>75%</span>
+<span>100%</span>
+</div>
+</article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between space-y-6">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Evolución de la Retención por Cohorte</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Tendencia porcentual de permanencia estudiantil (Cohortes 2021 – 2026)</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-low border border-outline-variant font-label-md text-label-md text-primary tabular-nums shrink-0">
+              Meta Institucional: 85.0%
+            </span>
+</div>
+<div class="w-full overflow-x-auto">
+<svg aria-label="Gráfico de líneas de evolución de la retención por cohorte 2021 a 2026" class="w-full h-auto min-w-[440px]" role="img" viewbox="0 0 560 250">
+<line stroke="#e5eeff" stroke-width="1" x1="50" x2="530" y1="30" y2="30"></line>
+<line stroke="#e5eeff" stroke-width="1" x1="50" x2="530" y1="75" y2="75"></line>
+<line stroke="#e5eeff" stroke-width="1" x1="50" x2="530" y1="120" y2="120"></line>
+<line stroke="#e5eeff" stroke-width="1" x1="50" x2="530" y1="165" y2="165"></line>
+<line stroke="#c5c5d3" stroke-width="1" x1="50" x2="530" y1="210" y2="210"></line>
+<text fill="#444651" font-family="Inter, sans-serif" font-size="11" text-anchor="end" x="40" y="34">90%</text>
+<text fill="#444651" font-family="Inter, sans-serif" font-size="11" text-anchor="end" x="40" y="79">85%</text>
+<text fill="#444651" font-family="Inter, sans-serif" font-size="11" text-anchor="end" x="40" y="124">80%</text>
+<text fill="#444651" font-family="Inter, sans-serif" font-size="11" text-anchor="end" x="40" y="169">75%</text>
+<text fill="#444651" font-family="Inter, sans-serif" font-size="11" text-anchor="end" x="40" y="214">70%</text>
+<line opacity="0.6" stroke="#006c49" stroke-dasharray="4 4" stroke-width="1" x1="50" x2="530" y1="75" y2="75"></line>
+<polyline fill="none" points="80,156 164,138 248,125 332,111 416,104 500,82" stroke="#1e3a8a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></polyline>
+<circle cx="80" cy="156" fill="#ffffff" r="5" stroke="#1e3a8a" stroke-width="2.5"></circle>
+<text fill="#0b1c30" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="80" y="144">76.0%</text>
+<circle cx="164" cy="138" fill="#ffffff" r="5" stroke="#1e3a8a" stroke-width="2.5"></circle>
+<text fill="#0b1c30" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="164" y="126">78.0%</text>
+<circle cx="248" cy="125" fill="#ffffff" r="5" stroke="#1e3a8a" stroke-width="2.5"></circle>
+<text fill="#0b1c30" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="248" y="113">79.4%</text>
+<circle cx="332" cy="111" fill="#ffffff" r="5" stroke="#1e3a8a" stroke-width="2.5"></circle>
+<text fill="#0b1c30" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="332" y="99">81.0%</text>
+<circle cx="416" cy="104" fill="#ffffff" r="5" stroke="#1e3a8a" stroke-width="2.5"></circle>
+<text fill="#0b1c30" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="416" y="92">81.8%</text>
+<circle cx="500" cy="82" fill="#1e3a8a" r="5.5" stroke="#ffffff" stroke-width="2"></circle>
+<text fill="#00236f" font-family="Inter, sans-serif" font-size="12" font-weight="700" text-anchor="middle" x="500" y="68">84.2%</text>
+<text fill="#444651" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="80" y="232">2021</text>
+<text fill="#444651" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="164" y="232">2022</text>
+<text fill="#444651" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="248" y="232">2023</text>
+<text fill="#444651" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="332" y="232">2024</text>
+<text fill="#444651" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="416" y="232">2025</text>
+<text fill="#00236f" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="500" y="232">2026</text>
+</svg>
+</div>
+<div class="pt-3 border-t border-outline-variant flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+<span>Crecimiento acumulado (2021–2026): <strong class="text-secondary font-semibold tabular-nums">+8.2 pts</strong></span>
+<span class="tabular-nums">n = 1,420 estudiantes evaluados</span>
+</div>
+</article>
+</section>
+</div>
+</main>
+</body></html>

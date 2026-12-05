@@ -11,6 +11,7 @@ import {
   Lock,
   Mail,
   RefreshCw,
+  Server,
   Shield,
   ShieldCheck,
   X,
@@ -46,10 +47,16 @@ const ROLE_CONFIG: Record<
     defaultIdentifier: 'rodrigo.morales@docentes.upsur.cl',
   },
   director: {
-    tabLabel: 'Admin',
+    tabLabel: 'Director',
     label: 'Correo institucional (@upsur.cl)',
     placeholder: 'claudia.fuentes@upsur.cl',
     defaultIdentifier: 'claudia.fuentes@upsur.cl',
+  },
+  admin: {
+    tabLabel: 'Admin TI',
+    label: 'Cuenta TI (@upsur.cl)',
+    placeholder: 'admin.ti@upsur.cl',
+    defaultIdentifier: 'admin.ti@upsur.cl',
   },
 };
 
@@ -185,14 +192,20 @@ export const SsoLoginView: React.FC<SsoLoginViewProps> = ({ onLogin, onNotify })
 
             {/* Clean Role Selector */}
             <div
-              className="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-xl mb-6"
+              className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 bg-slate-100 rounded-xl mb-6"
               role="tablist"
               aria-label="Perfil de acceso"
             >
-              {(['student', 'faculty', 'director'] as UserRole[]).map((r) => {
+              {(['student', 'faculty', 'director', 'admin'] as UserRole[]).map((r) => {
                 const active = role === r;
                 const Icon =
-                  r === 'student' ? GraduationCap : r === 'faculty' ? BookOpen : Shield;
+                  r === 'student'
+                    ? GraduationCap
+                    : r === 'faculty'
+                      ? BookOpen
+                      : r === 'director'
+                        ? Shield
+                        : Server;
                 return (
                   <button
                     key={r}
@@ -200,13 +213,13 @@ export const SsoLoginView: React.FC<SsoLoginViewProps> = ({ onLogin, onNotify })
                     role="tab"
                     aria-selected={active}
                     onClick={() => handleRoleChange(r)}
-                    className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg text-[13px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                    className={`flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-[12px] sm:text-[13px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
                       active
                         ? 'bg-white text-primary shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
-                    <Icon className="w-4 h-4 shrink-0" />
+                    <Icon className="w-3.5 h-3.5 shrink-0" />
                     <span>{ROLE_CONFIG[r].tabLabel}</span>
                   </button>
                 );

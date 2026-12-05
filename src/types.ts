@@ -1,13 +1,20 @@
-export type UserRole = 'student' | 'faculty' | 'director';
+export type UserRole = 'student' | 'faculty' | 'director' | 'admin';
 
 export type NavPath =
   | 'inscripcion-de-ramos'
+  | 'simulador-de-horarios'
   | 'certificados-digitales'
   | 'asistencia-diaria'
+  | 'asistencia-offline'
   | 'actas-de-calificaciones'
   | 'alertas-tempranas'
+  | 'seguimiento-alertas'
   | 'rendimiento-cohortes'
-  | 'retencion-y-matricula';
+  | 'retencion-y-matricula'
+  | 'monitoreo-cloud'
+  | 'logs-auditoria-worm'
+  | 'seguridad-y-accesos'
+  | 'configuracion-ti';
 
 export interface ScheduleSlot {
   day: 'Lun' | 'Mar' | 'Mié' | 'Jue' | 'Vie';
@@ -31,6 +38,45 @@ export interface CourseSection {
   status: 'available' | 'conflict' | 'blocked';
   blockReason?: string;
   enrolled: boolean;
+}
+
+export type SimDay = 'Lun' | 'Mar' | 'Mié' | 'Jue' | 'Vie' | 'Sáb';
+export type SimBlock =
+  | '08:30 - 10:00'
+  | '10:15 - 11:45'
+  | '12:00 - 13:30'
+  | '14:30 - 16:00'
+  | '16:15 - 17:45'
+  | '18:00 - 19:30';
+
+export interface SimulatorSlot {
+  day: SimDay;
+  block: SimBlock;
+  room: string;
+}
+
+export interface SimulatorCourse {
+  id: string;
+  code: string;
+  section: string;
+  name: string;
+  shortName: string;
+  scheduleText: string;
+  location: string;
+  professor: string;
+  jornada: 'Diurna' | 'Vespertina';
+  campus: 'Campus Central' | 'Sede Sur';
+  seatStatus: 'Cupos disponibles' | 'Pocos cupos' | 'Sin cupos';
+  credits: number;
+  tone: 'primary' | 'secondary' | 'neutral';
+  slots: SimulatorSlot[];
+}
+
+export interface ScheduleDraft {
+  id: string;
+  name: string;
+  courseIds: string[];
+  savedAt: string;
 }
 
 export interface CertificateRecord {
@@ -58,6 +104,22 @@ export interface AttendanceStudent {
   status: AttendanceStatus;
 }
 
+export interface OfflineAttendanceRecord {
+  id: string;
+  initials: string;
+  name: string;
+  rut: string;
+  status: 'present' | 'absent' | null;
+}
+
+export interface GradeAuditEntry {
+  timestamp: string;
+  author: string;
+  field: string;
+  oldValue: string;
+  newValue: string;
+}
+
 export interface FacultySection {
   id: string;
   label: string;
@@ -68,14 +130,6 @@ export interface FacultySection {
   moduleTime: string;
   studentCount: number;
   deadline: string;
-}
-
-export interface GradeAuditEntry {
-  timestamp: string;
-  author: string;
-  field: string;
-  oldValue: string;
-  newValue: string;
 }
 
 export interface GradeStudent {
@@ -122,6 +176,38 @@ export interface EarlyAlertStudent {
     advisor: string;
     notes: string;
   };
+}
+
+export type AlertCaseStatus = 'Pendiente' | 'Contactado' | 'En Tutoría' | 'Resuelto';
+
+export interface AlertCaseRecord {
+  id: string;
+  initials: string;
+  name: string;
+  rut: string;
+  email: string;
+  phone: string;
+  careerLabel: string;
+  status: AlertCaseStatus;
+  reasons: ('absence' | 'gpa')[];
+  attendanceGlobalPct: number;
+  gpa: number;
+  attendanceBreakdown: { course: string; pct: string; tone: 'error' | 'amber' }[];
+  gradesBreakdown: { evaluation: string; grade: string; tone: 'error' | 'amber' }[];
+  observations: string;
+}
+
+export interface WormAuditLog {
+  id: string;
+  timestamp: string;
+  rut: string;
+  action: string;
+  actionTone: 'primary' | 'secondary' | 'neutral' | 'amber';
+  ip: string;
+  sha256: string;
+  node: string;
+  module: string;
+  block: string;
 }
 
 export interface AppNotification {

@@ -1,4 +1,5 @@
 import type {
+  AlertCaseRecord,
   AppNotification,
   AttendanceStudent,
   CertificateRecord,
@@ -6,7 +7,11 @@ import type {
   EarlyAlertStudent,
   FacultySection,
   GradeStudent,
+  OfflineAttendanceRecord,
+  ScheduleDraft,
   ScheduleSlot,
+  SimulatorCourse,
+  WormAuditLog,
 } from '../types';
 
 export const CAMPUS_IMAGE_URL = '/src/assets/images/campus_upsur_building_1796080129241.jpg';
@@ -823,6 +828,22 @@ export const INITIAL_NOTIFICATIONS: AppNotification[] = [
     unread: false,
     role: 'director',
   },
+  {
+    id: 'n7',
+    title: 'Autoescalado Clúster UPS-PROD-01',
+    detail: 'Se activó nodo adicional us-east-1b ante pico de 13.120 sesiones concurrentes.',
+    time: 'Hace 10 min',
+    unread: true,
+    role: 'admin',
+  },
+  {
+    id: 'n8',
+    title: 'Bloque WORM #994120 sellado',
+    detail: 'Integridad SHA-256 verificada sin alteraciones en registro de Actas y Certificados.',
+    time: 'Hoy, 14:32 hrs',
+    unread: false,
+    role: 'admin',
+  },
 ];
 
 export const COHORT_PERFORMANCE_DATA = [
@@ -839,3 +860,275 @@ export const RETENTION_TREND_DATA = [
   { year: 'Cohorte 2025', firstYearRetention: 89.6, secondYearRetention: 84.5, enrolled: 422 },
   { year: 'Cohorte 2026 (Proy.)', firstYearRetention: 91.2, secondYearRetention: 86.0, enrolled: 428 },
 ];
+
+export const SIMULATOR_COURSES: SimulatorCourse[] = [
+  {
+    id: 'sim-inf-302',
+    code: 'INF-302',
+    section: 'Sec. 001',
+    name: 'Ingeniería de Requisitos',
+    shortName: 'Ing. de Requisitos',
+    scheduleText: 'Lun 08:30 - 10:00 • Jue 08:30 - 10:00',
+    location: 'Sala B-204 • Campus Central',
+    professor: 'Prof. Carolina Méndez',
+    jornada: 'Diurna',
+    campus: 'Campus Central',
+    seatStatus: 'Cupos disponibles',
+    credits: 5,
+    tone: 'primary',
+    slots: [
+      { day: 'Lun', block: '08:30 - 10:00', room: 'Sala B-204' },
+      { day: 'Jue', block: '08:30 - 10:00', room: 'Sala B-204' },
+    ],
+  },
+  {
+    id: 'sim-mat-204',
+    code: 'MAT-204',
+    section: 'Sec. 002',
+    name: 'Estadística Aplicada',
+    shortName: 'Estadística Aplicada',
+    scheduleText: 'Mié 10:15 - 11:45 • Vie 10:15 - 11:45',
+    location: 'Sala A-102 • Campus Central',
+    professor: 'Prof. Rodrigo Valenzuela',
+    jornada: 'Diurna',
+    campus: 'Campus Central',
+    seatStatus: 'Pocos cupos',
+    credits: 5,
+    tone: 'secondary',
+    slots: [
+      { day: 'Mié', block: '10:15 - 11:45', room: 'Sala A-102' },
+      { day: 'Vie', block: '10:15 - 11:45', room: 'Sala A-102' },
+    ],
+  },
+  {
+    id: 'sim-inf-310',
+    code: 'INF-310',
+    section: 'Sec. 001',
+    name: 'Arquitectura de Software',
+    shortName: 'Arq. de Software',
+    scheduleText: 'Mar 14:30 - 16:00 • Mié 10:15 - 11:45',
+    location: 'Lab. Redes 3 • Sede Sur',
+    professor: 'Prof. Felipe Araya',
+    jornada: 'Diurna',
+    campus: 'Sede Sur',
+    seatStatus: 'Cupos disponibles',
+    credits: 6,
+    tone: 'neutral',
+    slots: [
+      { day: 'Mar', block: '14:30 - 16:00', room: 'Lab. Redes 3' },
+      { day: 'Mié', block: '10:15 - 11:45', room: 'Lab. Redes 3' },
+    ],
+  },
+  {
+    id: 'sim-ing-201',
+    code: 'ING-201',
+    section: 'Sec. 003',
+    name: 'Inglés Técnico II',
+    shortName: 'Inglés Técnico II',
+    scheduleText: 'Jue 18:00 - 19:30 • Sáb 10:15 - 11:45',
+    location: 'Sala C-301 • Sede Sur',
+    professor: 'Prof. Andrea Silva',
+    jornada: 'Vespertina',
+    campus: 'Sede Sur',
+    seatStatus: 'Sin cupos',
+    credits: 4,
+    tone: 'primary',
+    slots: [
+      { day: 'Jue', block: '18:00 - 19:30', room: 'Sala C-301' },
+      { day: 'Sáb', block: '10:15 - 11:45', room: 'Sala C-301' },
+    ],
+  },
+  {
+    id: 'sim-inf-315',
+    code: 'INF-315',
+    section: 'Sec. 002',
+    name: 'Bases de Datos Distribuidas',
+    shortName: 'BD Distribuidas',
+    scheduleText: 'Lun 12:00 - 13:30 • Mié 12:00 - 13:30',
+    location: 'Lab. Datos 1 • Campus Central',
+    professor: 'Prof. Cristóbal Vega',
+    jornada: 'Diurna',
+    campus: 'Campus Central',
+    seatStatus: 'Cupos disponibles',
+    credits: 5,
+    tone: 'secondary',
+    slots: [
+      { day: 'Lun', block: '12:00 - 13:30', room: 'Lab. Datos 1' },
+      { day: 'Mié', block: '12:00 - 13:30', room: 'Lab. Datos 1' },
+    ],
+  },
+];
+
+export const INITIAL_SCHEDULE_DRAFTS: ScheduleDraft[] = [
+  {
+    id: 'draft-1',
+    name: 'Borrador 1',
+    courseIds: ['sim-inf-302', 'sim-mat-204', 'sim-inf-310'],
+    savedAt: 'Hoy · 09:40 hrs',
+  },
+  {
+    id: 'draft-2',
+    name: 'Borrador 2',
+    courseIds: ['sim-inf-302', 'sim-mat-204', 'sim-inf-315'],
+    savedAt: 'Ayer · 18:15 hrs',
+  },
+  {
+    id: 'draft-3',
+    name: 'Borrador 3',
+    courseIds: ['sim-inf-302', 'sim-inf-310', 'sim-ing-201'],
+    savedAt: '22 Mar · 14:10 hrs',
+  },
+];
+
+export const INITIAL_OFFLINE_ATTENDANCE: OfflineAttendanceRecord[] = [
+  { id: 'off-1', initials: 'CA', name: 'Camila Aguilera Paredes', rut: '21.849.201-3', status: null },
+  { id: 'off-2', initials: 'MR', name: 'Matías Rojas Valdivia', rut: '21.612.045-K', status: null },
+  { id: 'off-3', initials: 'VS', name: 'Valentina Soto Morales', rut: '21.309.811-2', status: null },
+  { id: 'off-4', initials: 'BC', name: 'Benjamín Castro Herrera', rut: '21.745.118-9', status: null },
+  { id: 'off-5', initials: 'FR', name: 'Francisca Rojas Toledo', rut: '22.189.432-1', status: null },
+  { id: 'off-6', initials: 'JS', name: 'Joaquín Silva Navarro', rut: '21.654.908-5', status: null },
+];
+
+export const INITIAL_ALERT_CASES: AlertCaseRecord[] = [
+  {
+    id: 'case-camila',
+    initials: 'CA',
+    name: 'Camila Aguilera Paredes',
+    rut: '21.483.920-4',
+    email: 'camila.aguilera@upsur.cl',
+    phone: '+56984321098',
+    careerLabel: 'Ing. Civil Informática — 1° Año, Plan 2024',
+    status: 'Pendiente',
+    reasons: ['absence', 'gpa'],
+    attendanceGlobalPct: 68,
+    gpa: 3.6,
+    attendanceBreakdown: [
+      { course: 'MAT-101 Cálculo Diferencial', pct: '64% (6 faltas)', tone: 'error' },
+      { course: 'INF-102 Programación I', pct: '72% (4 faltas)', tone: 'amber' },
+    ],
+    gradesBreakdown: [
+      { evaluation: 'MAT-101 Certamen 1', grade: '3.1', tone: 'error' },
+      { evaluation: 'FIS-101 Mecánica Clásica', grade: '3.8', tone: 'amber' },
+    ],
+    observations:
+      'Estudiante presenta dificultades en cálculo diferencial y ha faltado a las últimas 3 sesiones de cátedra. Se requiere contacto telefónico y derivación a tutoría par.',
+  },
+  {
+    id: 'case-matias',
+    initials: 'MR',
+    name: 'Matías Rojas Valdivia',
+    rut: '21.612.045-K',
+    email: 'matias.rojas@upsur.cl',
+    phone: '+56972145509',
+    careerLabel: 'Ing. Civil Informática — 1° Año, Plan 2024',
+    status: 'Contactado',
+    reasons: ['gpa'],
+    attendanceGlobalPct: 86,
+    gpa: 3.7,
+    attendanceBreakdown: [
+      { course: 'MAT-101 Cálculo Diferencial', pct: '85% (2 faltas)', tone: 'amber' },
+      { course: 'INF-102 Programación I', pct: '88% (1 falta)', tone: 'amber' },
+    ],
+    gradesBreakdown: [
+      { evaluation: 'MAT-101 Certamen 1', grade: '3.5', tone: 'error' },
+      { evaluation: 'INF-102 Control 2', grade: '3.9', tone: 'amber' },
+    ],
+    observations:
+      'Se envió correo institucional el 12/04. Estudiante responde confirmando asistencia a horario de consulta.',
+  },
+  {
+    id: 'case-valentina',
+    initials: 'VS',
+    name: 'Valentina Soto Morales',
+    rut: '21.309.811-2',
+    email: 'valentina.soto@upsur.cl',
+    phone: '+56965043318',
+    careerLabel: 'Ing. Civil Informática — 1° Año, Plan 2024',
+    status: 'En Tutoría',
+    reasons: ['absence'],
+    attendanceGlobalPct: 71,
+    gpa: 4.5,
+    attendanceBreakdown: [
+      { course: 'FIS-101 Mecánica Clásica', pct: '67% (5 faltas)', tone: 'error' },
+      { course: 'MAT-101 Cálculo Diferencial', pct: '75% (3 faltas)', tone: 'amber' },
+    ],
+    gradesBreakdown: [
+      { evaluation: 'FIS-101 Laboratorio 1', grade: '3.7', tone: 'amber' },
+    ],
+    observations:
+      'Derivada a tutoría de nivelación académica los días miércoles a las 15:00 hrs.',
+  },
+  {
+    id: 'case-benjamin',
+    initials: 'BC',
+    name: 'Benjamín Castro Herrera',
+    rut: '21.745.118-9',
+    email: 'benjamin.castro@upsur.cl',
+    phone: '+56991827400',
+    careerLabel: 'Ing. Civil Informática — 1° Año, Plan 2024',
+    status: 'Resuelto',
+    reasons: ['gpa'],
+    attendanceGlobalPct: 90,
+    gpa: 4.3,
+    attendanceBreakdown: [
+      { course: 'MAT-101 Cálculo Diferencial', pct: '92% (1 falta)', tone: 'amber' },
+    ],
+    gradesBreakdown: [
+      { evaluation: 'INF-102 Evaluación Recuperativa', grade: '4.8', tone: 'amber' },
+    ],
+    observations:
+      'Estudiante superó evaluación recuperativa y regularizó su asistencia.',
+  },
+];
+
+export const INITIAL_WORM_AUDIT_LOGS: WormAuditLog[] = [
+  {
+    id: 'worm-1',
+    timestamp: '2025-05-14 14:31:52',
+    rut: '18.452.910-K',
+    action: 'Cierre de Acta',
+    actionTone: 'primary',
+    ip: '190.162.44.18',
+    sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
+    node: 'ups-prod-node-07 (us-east-1b)',
+    module: 'SIGA-Calificaciones v4.18',
+    block: 'Bloque #994120',
+  },
+  {
+    id: 'worm-2',
+    timestamp: '2025-05-14 14:29:10',
+    rut: '19.834.122-3',
+    action: 'Emisión Certificado QR',
+    actionTone: 'secondary',
+    ip: '200.54.112.9',
+    sha256: '8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4',
+    node: 'ups-prod-node-03 (us-east-1a)',
+    module: 'SIGA-Certificados v2.4',
+    block: 'Bloque #994119',
+  },
+  {
+    id: 'worm-3',
+    timestamp: '2025-05-14 14:25:44',
+    rut: '16.219.805-7',
+    action: 'Inicio de Sesión SSO',
+    actionTone: 'neutral',
+    ip: '172.16.88.104',
+    sha256: '4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a',
+    node: 'ups-auth-sso-02 (us-east-1c)',
+    module: 'SIGA-Identity SAML 2.0',
+    block: 'Bloque #994118',
+  },
+  {
+    id: 'worm-4',
+    timestamp: '2025-05-14 14:18:03',
+    rut: '20.114.502-9',
+    action: 'Sincronización Offline',
+    actionTone: 'amber',
+    ip: '186.103.21.77',
+    sha256: 'd4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35',
+    node: 'ups-sync-edge-05 (us-east-1b)',
+    module: 'SIGA-Mobile Sync Engine',
+    block: 'Bloque #994117',
+  },
+];
+

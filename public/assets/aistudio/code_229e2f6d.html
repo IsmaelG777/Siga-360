@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIGA 360 Docente — Registro de Asistencia</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#ffffff",
+            "surface-container-high": "#dce9ff",
+            "surface-bright": "#f8f9ff",
+            "primary": "#00236f",
+            "on-primary-fixed": "#00164e",
+            "inverse-on-surface": "#eaf1ff",
+            "on-tertiary-container": "#ef9900",
+            "on-secondary-fixed-variant": "#005236",
+            "tertiary-fixed": "#ffddb8",
+            "primary-container": "#1e3a8a",
+            "on-primary-fixed-variant": "#264191",
+            "on-surface-variant": "#444651",
+            "surface-container": "#e5eeff",
+            "primary-fixed-dim": "#b6c4ff",
+            "on-primary-container": "#90a8ff",
+            "on-secondary": "#ffffff",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb95f",
+            "secondary-fixed": "#6ffbbe",
+            "surface": "#f8f9ff",
+            "surface-container-lowest": "#ffffff",
+            "inverse-primary": "#b6c4ff",
+            "tertiary-container": "#5c3800",
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#002113",
+            "inverse-surface": "#213145",
+            "tertiary": "#3e2400",
+            "surface-dim": "#cbdbf5",
+            "outline-variant": "#c5c5d3",
+            "primary-fixed": "#dce1ff",
+            "on-background": "#0b1c30",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed-dim": "#4edea3",
+            "on-tertiary-fixed": "#2a1700",
+            "on-tertiary-fixed-variant": "#653e00",
+            "secondary": "#006c49",
+            "outline": "#757682",
+            "surface-container-low": "#eff4ff",
+            "surface-tint": "#4059aa",
+            "surface-container-highest": "#d3e4fe",
+            "on-surface": "#0b1c30",
+            "secondary-container": "#6cf8bb",
+            "error": "#ba1a1a",
+            "background": "#f8f9ff",
+            "on-secondary-container": "#00714d",
+            "surface-variant": "#d3e4fe"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "display-lg-mobile": ["Inter"],
+            "body-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "title-md": ["Inter"],
+            "display-lg": ["Inter"],
+            "headline-sm": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex justify-center">
+<div class="w-full max-w-[360px] min-h-screen bg-background flex flex-col relative">
+<!-- 1. TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface-container-lowest dark:bg-inverse-surface flex justify-between items-center w-full px-4 h-14 shadow-sm">
+<div class="flex items-center gap-3">
+<button aria-label="Menú" class="p-1.5 -ml-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-transform duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="menu">menu</span>
+</button>
+<h1 class="font-title-lg text-title-lg font-bold tracking-tight text-primary dark:text-inverse-primary">SIGA 360 Docente</h1>
+</div>
+<button aria-label="Estado de sincronización" class="p-1.5 -mr-1.5 rounded-lg text-on-tertiary-container hover:bg-surface-container-low active:scale-95 transition-transform duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="sync_problem">sync_problem</span>
+</button>
+</header>
+<!-- Main Scrollable Content -->
+<main class="flex-1 px-4 pt-3 pb-28 space-y-4">
+<!-- 2. Banner destacado color ámbar -->
+<section class="bg-tertiary-fixed border border-tertiary-fixed-dim rounded-xl p-3 flex items-start gap-2.5">
+<span class="material-symbols-outlined text-on-tertiary-fixed text-[20px] shrink-0 mt-0.5" data-icon="cloud_off">cloud_off</span>
+<p class="font-body-sm text-body-sm text-on-tertiary-fixed leading-snug">
+          Modo Offline activo — Los datos se guardan cifrados localmente y se sincronizarán automáticamente al recuperar la señal
+        </p>
+</section>
+<!-- 3. Cabecera de contexto de la clase -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 space-y-3">
+<div class="space-y-1">
+<h2 class="font-title-md text-title-md text-on-surface leading-snug">
+            INF-302 · Ingeniería de Requisitos — Sec. 001
+          </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_today">calendar_today</span>
+<span>Miércoles, 25 de Marzo 2026</span>
+</p>
+</div>
+<button class="w-full py-2.5 px-3 bg-surface-container-low hover:bg-surface-container border border-outline-variant rounded-xl font-label-lg text-label-lg text-primary flex items-center justify-center gap-2 active:scale-95 transition-transform duration-150" id="mark-all-btn" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="done_all">done_all</span>
+<span>Marcar todos presentes</span>
+</button>
+</section>
+<!-- 4. Cuerpo principal: Lista limpia de tarjetas táctiles -->
+<section aria-label="Lista de estudiantes" class="space-y-2.5" id="student-list">
+<!-- Estudiante 1 -->
+<article class="student-card bg-surface-container-lowest border border-outline-variant rounded-xl p-3.5 space-y-2.5">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface">Camila Aguilera Paredes</h3>
+<span class="status-badge hidden font-label-sm text-label-sm px-2 py-0.5 rounded-lg"></span>
+</div>
+<div class="grid grid-cols-2 gap-2.5">
+<button class="btn-present py-3 px-3 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all duration-150" data-action="present" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="check_circle">check_circle</span>
+<span>Presente</span>
+</button>
+<button class="btn-absent py-3 px-3 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all duration-150" data-action="absent" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="cancel">cancel</span>
+<span>Ausente</span>
+</button>
+</div>
+</article>
+<!-- Estudiante 2 -->
+<article class="student-card bg-surface-container-lowest border border-outline-variant rounded-xl p-3.5 space-y-2.5">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface">Matías Rojas Valdivia</h3>
+<span class="status-badge hidden font-label-sm text-label-sm px-2 py-0.5 rounded-lg"></span>
+</div>
+<div class="grid grid-cols-2 gap-2.5">
+<button class="btn-present py-3 px-3 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all duration-150" data-action="present" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="check_circle">check_circle</span>
+<span>Presente</span>
+</button>
+<button class="btn-absent py-3 px-3 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all duration-150" data-action="absent" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="cancel">cancel</span>
+<span>Ausente</span>
+</button>
+</div>
+</article>
+<!-- Estudiante 3 -->
+<article class="student-card bg-surface-container-lowest border border-outline-variant rounded-xl p-3.5 space-y-2.5">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface">Valentina Soto Morales</h3>
+<span class="status-badge hidden font-label-sm text-label-sm px-2 py-0.5 rounded-lg"></span>
+</div>
+<div class="grid grid-cols-2 gap-2.5">
+<button class="btn-present py-3 px-3 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all duration-150" data-action="present" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="check_circle">check_circle</span>
+<span>Presente</span>
+</button>
+<button class="btn-absent py-3 px-3 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all duration-150" data-action="absent" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="cancel">cancel</span>
+<span>Ausente</span>
+</button>
+</div>
+</article>
+<!-- Estudiante 4 -->
+<article class="student-card bg-surface-container-lowest border border-outline-variant rounded-xl p-3.5 space-y-2.5">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface">Benjamín Castro Herrera</h3>
+<span class="status-badge hidden font-label-sm text-label-sm px-2 py-0.5 rounded-lg"></span>
+</div>
+<div class="grid grid-cols-2 gap-2.5">
+<button class="btn-present py-3 px-3 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all duration-150" data-action="present" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="check_circle">check_circle</span>
+<span>Presente</span>
+</button>
+<button class="btn-absent py-3 px-3 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all duration-150" data-action="absent" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="cancel">cancel</span>
+<span>Ausente</span>
+</button>
+</div>
+</article>
+<!-- Estudiante 5 -->
+<article class="student-card bg-surface-container-lowest border border-outline-variant rounded-xl p-3.5 space-y-2.5">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface">Francisca Rojas Toledo</h3>
+<span class="status-badge hidden font-label-sm text-label-sm px-2 py-0.5 rounded-lg"></span>
+</div>
+<div class="grid grid-cols-2 gap-2.5">
+<button class="btn-present py-3 px-3 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all duration-150" data-action="present" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="check_circle">check_circle</span>
+<span>Presente</span>
+</button>
+<button class="btn-absent py-3 px-3 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all duration-150" data-action="absent" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="cancel">cancel</span>
+<span>Ausente</span>
+</button>
+</div>
+</article>
+<!-- Estudiante 6 -->
+<article class="student-card bg-surface-container-lowest border border-outline-variant rounded-xl p-3.5 space-y-2.5">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface">Joaquín Silva Navarro</h3>
+<span class="status-badge hidden font-label-sm text-label-sm px-2 py-0.5 rounded-lg"></span>
+</div>
+<div class="grid grid-cols-2 gap-2.5">
+<button class="btn-present py-3 px-3 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all duration-150" data-action="present" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="check_circle">check_circle</span>
+<span>Presente</span>
+</button>
+<button class="btn-absent py-3 px-3 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all duration-150" data-action="absent" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="cancel">cancel</span>
+<span>Ausente</span>
+</button>
+</div>
+</article>
+</section>
+</main>
+<!-- 5. Pie fijo (sticky bottom bar) -->
+<footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[360px] z-50 bg-surface-container-lowest px-4 pt-3 pb-3.5 shadow-[0_-4px_12px_rgba(11,28,48,0.06)] flex flex-col items-center gap-2">
+<button class="w-full py-3.5 px-4 bg-primary-container hover:bg-primary text-on-primary rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-95 transition-all duration-150" id="save-btn" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="save">save</span>
+<span>Guardar Asistencia Localmente</span>
+</button>
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-on-surface-variant" id="sync-indicator">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+<span>Pendiente de sincronización</span>
+</div>
+</footer>
+</div>
+<script>
+    (function () {
+      const cards = document.querySelectorAll('.student-card');
+      const markAllBtn = document.getElementById('mark-all-btn');
+      const saveBtn = document.getElementById('save-btn');
+      const syncIndicator = document.getElementById('sync-indicator');
+
+      function setStudentState(card, state) {
+        const btnPresent = card.querySelector('.btn-present');
+        const btnAbsent = card.querySelector('.btn-absent');
+
+        // Reset both buttons
+        btnPresent.className = 'btn-present py-3 px-3 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all duration-150';
+        btnAbsent.className = 'btn-absent py-3 px-3 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all duration-150';
+
+        if (state === 'present') {
+          btnPresent.className = 'btn-present py-3 px-3 rounded-xl border border-secondary bg-secondary text-on-secondary font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all duration-150';
+        } else if (state === 'absent') {
+          btnAbsent.className = 'btn-absent py-3 px-3 rounded-xl border border-error bg-error text-on-error font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all duration-150';
+        }
+      }
+
+      cards.forEach((card) => {
+        const btnPresent = card.querySelector('.btn-present');
+        const btnAbsent = card.querySelector('.btn-absent');
+
+        btnPresent.addEventListener('click', () => setStudentState(card, 'present'));
+        btnAbsent.addEventListener('click', () => setStudentState(card, 'absent'));
+      });
+
+      markAllBtn.addEventListener('click', () => {
+        cards.forEach((card) => setStudentState(card, 'present'));
+      });
+
+      saveBtn.addEventListener('click', () => {
+        saveBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">check_circle</span><span>Asistencia guardada en dispositivo</span>';
+        saveBtn.classList.remove('bg-primary-container', 'hover:bg-primary');
+        saveBtn.classList.add('bg-secondary');
+        syncIndicator.innerHTML = '<span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span><span>Guardado cifrado · Pendiente de sincronización</span>';
+      });
+    })();
+  </script>
+</body></html>

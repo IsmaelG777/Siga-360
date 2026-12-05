@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIGA 360 — Seguimiento de Alertas Tempranas | Universidad Politécnica del Sur</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#ef9900",
+            "surface-variant": "#d3e4fe",
+            "on-tertiary-fixed-variant": "#653e00",
+            "surface-container": "#e5eeff",
+            "primary": "#00236f",
+            "primary-container": "#1e3a8a",
+            "on-primary-fixed": "#00164e",
+            "tertiary-fixed": "#ffddb8",
+            "surface-bright": "#f8f9ff",
+            "on-error-container": "#93000a",
+            "on-error": "#ffffff",
+            "surface-container-high": "#dce9ff",
+            "surface-dim": "#cbdbf5",
+            "on-primary-container": "#90a8ff",
+            "on-secondary": "#ffffff",
+            "outline-variant": "#c5c5d3",
+            "error-container": "#ffdad6",
+            "on-secondary-container": "#00714d",
+            "secondary": "#006c49",
+            "surface-container-lowest": "#ffffff",
+            "tertiary": "#3e2400",
+            "on-surface-variant": "#444651",
+            "on-tertiary-fixed": "#2a1700",
+            "inverse-primary": "#b6c4ff",
+            "secondary-container": "#6cf8bb",
+            "surface": "#f8f9ff",
+            "inverse-surface": "#213145",
+            "primary-fixed-dim": "#b6c4ff",
+            "primary-fixed": "#dce1ff",
+            "surface-container-highest": "#d3e4fe",
+            "on-background": "#0b1c30",
+            "outline": "#757682",
+            "surface-tint": "#4059aa",
+            "tertiary-fixed-dim": "#ffb95f",
+            "background": "#f8f9ff",
+            "tertiary-container": "#5c3800",
+            "on-secondary-fixed": "#002113",
+            "surface-container-low": "#eff4ff",
+            "on-surface": "#0b1c30",
+            "on-primary": "#ffffff",
+            "secondary-fixed": "#6ffbbe",
+            "on-secondary-fixed-variant": "#005236",
+            "inverse-on-surface": "#eaf1ff",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#264191",
+            "secondary-fixed-dim": "#4edea3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "gutter": "1.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "title-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "display-lg-mobile": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "display-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest sticky top-0 z-30 h-16 flex items-center shadow-sm">
+<div class="flex justify-between items-center w-full px-6 max-w-full mx-auto">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-xl bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]">school</span>
+</div>
+<span class="text-title-lg font-title-lg text-primary font-bold tracking-tight">SIGA 360</span>
+</div>
+<nav aria-label="Breadcrumb" class="hidden md:flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant">
+<span>Portal Director de Carrera</span>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<span>Universidad Politécnica del Sur</span>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<span class="text-primary font-medium">Seguimiento de Alertas Tempranas</span>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-container-low border border-outline-variant">
+<span class="material-symbols-outlined text-[16px] text-primary">calendar_today</span>
+<span class="text-label-md font-label-md text-on-surface tabular-nums">Período 2026-I</span>
+</div>
+<button aria-label="Notificaciones" class="relative p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span>
+</button>
+<button aria-label="Ayuda" class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]">help</span>
+</button>
+<div class="h-6 w-px bg-outline-variant mx-1"></div>
+<div class="flex items-center gap-2.5">
+<img alt="Avatar del estudiante" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="Retrato profesional de una directora de carrera universitaria, mujer de mediana edad con vestimenta formal azul marino y blusa blanca, expresión serena y segura, iluminada con luz natural suave en una oficina académica moderna y luminosa de estilo minimalista." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJRdOdjYHCZeQ16LZCz57p6ZQxdAcisDmq2bc2VFqBS8gTARvvDW5Rte04SEbFZG01dqLyY-HR8Wcc-UJ7bDFRcrp_GgCtrN58FioQm3vh62095It6c9SQfC4m6_3rNJsTHpFaSztekPiT4ijEN-VH2QggR25TJZ964JO-1HWnvcVtkVm_qticY3-j6DOc1x8EHZrHYpJzc7_RznlG-0Ic73WQvNpyFLYfl1-m-pA"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Shell -->
+<div class="flex flex-1 min-h-[calc(100vh-4rem)]">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col justify-between w-64 shrink-0 bg-surface-container-lowest border-r border-outline-variant py-6 px-4">
+<div class="flex flex-col gap-6">
+<div class="px-3">
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-outline block mb-1">Vista: Director de Carrera</span>
+<p class="text-title-md font-title-md text-primary">Ing. Civil Informática</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Universidad Politécnica del Sur</p>
+</div>
+<nav aria-label="Navegación principal" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 py-2.5 rounded-r-xl text-primary font-bold border-l-4 border-primary pl-3 bg-surface-container-low transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+<span class="text-label-lg font-label-lg">Alertas Tempranas</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-xl text-on-surface-variant pl-4 hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span class="text-label-lg font-label-lg">Resumen Académico</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-xl text-on-surface-variant pl-4 hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">diversity_3</span>
+<span class="text-label-lg font-label-lg">Gestión de Tutorías</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-xl text-on-surface-variant pl-4 hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span class="text-label-lg font-label-lg">Reportes de Retención</span>
+</a>
+</nav>
+</div>
+<!-- Director Profile Footer -->
+<div class="pt-4 border-t border-outline-variant">
+<div class="flex items-center gap-3 px-2 py-2 rounded-xl bg-surface-container-low">
+<img alt="Dra. Claudia Fuentes" class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0" data-alt="Retrato institucional de la Dra. Claudia Fuentes, académica chilena de 45 años con chaqueta azul marino y gafas sutiles, fondo blanco luminoso, estética corporativa limpia y minimalista." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUOM-XpR0xaszb3zlGsKbZYbSE3xgqymgVxNaKFaw0M0rF2mKOd0qo7kl8DhmlVy6DoWtzWy3m2zBaUTl6XVXiVZsM5tPrDttf16sej2yNS-KFuPpdSoYvHgBCRYCRzgSG3GVuA2hPb28uPrkEmeVXonhnDKvHec4XDdMZgo-kb3ZjLqjNrSJ-gG16Sd3bsK7gxtPffoj34wEu8D6PXKb10xyypyKwTo2hMz2keF8"/>
+<div class="min-w-0">
+<p class="text-label-lg font-label-lg text-on-surface truncate">Dra. Claudia Fuentes</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant truncate">Directora de Carrera</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 p-6 max-w-[1440px] mx-auto w-full">
+<div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="text-headline-md font-headline-md text-on-surface">Seguimiento de Alertas Tempranas</h1>
+<p class="text-body-md font-body-md text-on-surface-variant mt-0.5">Estudiantes de primer año en riesgo de deserción · Cohorte 2026-I</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="text-label-md font-label-md text-on-surface tabular-nums">14 Estudiantes en Riesgo</span>
+</div>
+</div>
+</div>
+<!-- Two-Column Workspace -->
+<div class="flex flex-col lg:flex-row gap-6 items-start">
+<!-- Left Column (~40%): Search, Filters, Student List -->
+<section class="w-full lg:w-[40%] flex flex-col gap-4">
+<!-- Search & Filter Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-full p-4 flex flex-col gap-3">
+<div class="relative">
+<span class="material-symbols-outlined text-[20px] text-outline absolute left-3 top-1/2 -translate-y-1/2">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-xl text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" id="studentSearch" placeholder="Buscar por nombre, RUT o carrera..." type="text"/>
+</div>
+<div class="flex flex-wrap gap-1.5" id="statusFilters">
+<button class="filter-btn px-3 py-1 rounded-lg text-label-md font-label-md bg-primary-container text-on-primary transition-colors" data-filter="Todos" type="button">Todos</button>
+<button class="filter-btn px-3 py-1 rounded-lg text-label-md font-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" data-filter="Pendiente" type="button">Pendiente</button>
+<button class="filter-btn px-3 py-1 rounded-lg text-label-md font-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" data-filter="Contactado" type="button">Contactado</button>
+<button class="filter-btn px-3 py-1 rounded-lg text-label-md font-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" data-filter="En Tutoría" type="button">En Tutoría</button>
+<button class="filter-btn px-3 py-1 rounded-lg text-label-md font-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" data-filter="Resuelto" type="button">Resuelto</button>
+</div>
+</div>
+<!-- Student Cards List -->
+<div class="flex flex-col gap-3" id="studentList">
+<!-- Selected Student Card: Camila Aguilera Paredes -->
+<button class="student-card text-left w-full bg-surface-container-low border-2 border-primary-container rounded-full p-4 transition-all" data-status="Pendiente" data-student-id="camila" type="button">
+<div class="flex items-start justify-between gap-2 mb-1.5">
+<div>
+<h3 class="text-title-md font-title-md text-primary">Camila Aguilera Paredes</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant tabular-nums">RUT: 21.483.920-4 · Ing. Civil Informática</p>
+</div>
+<span class="px-2.5 py-0.5 rounded-lg text-label-md font-label-md bg-error-container text-on-error-container shrink-0">Pendiente</span>
+</div>
+<div class="flex flex-wrap gap-1.5 mt-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-label-sm font-label-sm bg-error-container text-on-error-container">
+<span class="material-symbols-outlined text-[14px]">event_busy</span>
+                  Inasistencia mayor a 20%
+                </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[14px]">trending_down</span>
+                  Promedio menor a 4.0
+                </span>
+</div>
+</button>
+<!-- Student Card 2 -->
+<button class="student-card text-left w-full bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low rounded-full p-4 transition-all" data-status="Contactado" data-student-id="matias" type="button">
+<div class="flex items-start justify-between gap-2 mb-1.5">
+<div>
+<h3 class="text-title-md font-title-md text-on-surface">Matías Rojas Valdivia</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant tabular-nums">RUT: 21.612.045-K · Ing. Civil Informática</p>
+</div>
+<span class="px-2.5 py-0.5 rounded-lg text-label-md font-label-md bg-primary-fixed text-on-primary-fixed-variant shrink-0">Contactado</span>
+</div>
+<div class="flex flex-wrap gap-1.5 mt-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[14px]">trending_down</span>
+                  Promedio menor a 4.0
+                </span>
+</div>
+</button>
+<!-- Student Card 3 -->
+<button class="student-card text-left w-full bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low rounded-full p-4 transition-all" data-status="En Tutoría" data-student-id="valentina" type="button">
+<div class="flex items-start justify-between gap-2 mb-1.5">
+<div>
+<h3 class="text-title-md font-title-md text-on-surface">Valentina Soto Morales</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant tabular-nums">RUT: 21.309.811-2 · Ing. Civil Informática</p>
+</div>
+<span class="px-2.5 py-0.5 rounded-lg text-label-md font-label-md bg-tertiary-fixed text-on-tertiary-fixed-variant shrink-0">En Tutoría</span>
+</div>
+<div class="flex flex-wrap gap-1.5 mt-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-label-sm font-label-sm bg-error-container text-on-error-container">
+<span class="material-symbols-outlined text-[14px]">event_busy</span>
+                  Inasistencia mayor a 20%
+                </span>
+</div>
+</button>
+<!-- Student Card 4 -->
+<button class="student-card text-left w-full bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low rounded-full p-4 transition-all" data-status="Resuelto" data-student-id="benjamin" type="button">
+<div class="flex items-start justify-between gap-2 mb-1.5">
+<div>
+<h3 class="text-title-md font-title-md text-on-surface">Benjamín Castro Herrera</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant tabular-nums">RUT: 21.745.118-9 · Ing. Civil Informática</p>
+</div>
+<span class="px-2.5 py-0.5 rounded-lg text-label-md font-label-md bg-secondary-container text-on-secondary-container shrink-0">Resuelto</span>
+</div>
+<div class="flex flex-wrap gap-1.5 mt-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[14px]">trending_down</span>
+                  Promedio menor a 4.0
+                </span>
+</div>
+</button>
+</div>
+</section>
+<!-- Right Column (~60%): Detailed Student Profile -->
+<section class="w-full lg:w-[60%] bg-surface-container-lowest border border-outline-variant rounded-full p-6 flex flex-col gap-6" id="detailPanel">
+<!-- Student Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<img alt="Foto de Camila Aguilera Paredes" class="w-16 h-16 rounded-full object-cover border border-outline-variant shrink-0" data-alt="Retrato académico de una estudiante universitaria de primer año, joven chilena de 19 años con expresión amable, vestimenta casual ordenada, fondo neutro claro y luminoso de estilo institucional limpio." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVhHUtoAGbbft0YabcgvD47mfpAKcKLTGKYDCY1MSu5_Xm2x7fZYk9rIjifRhXysKrdm5E2gMzIv0sUzaij4PUgNPQX5BhvkGcWQeCGc5XxdYE_iUTMmaLcNZ_PKOsDBi41E5pxk9y6ZlAzj4p3R6JQiXs3HN8RY8jXcbecAme2dWBVTXgMU-t3Mt-ko9Cyn4bWo7r5herX9Y4enbg7hkdWULh9HUhp4r62hp25YU"/>
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface" id="detailName">Camila Aguilera Paredes</h2>
+<p class="text-body-md font-body-md text-on-surface-variant tabular-nums" id="detailMeta">RUT: 21.483.920-4 · camila.aguilera@upsur.cl</p>
+<p class="text-label-md font-label-md text-primary mt-1" id="detailCareer">Ing. Civil Informática — 1° Año, Plan 2024</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<a class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-label-md font-label-md text-on-surface hover:bg-surface-container-low transition-colors" href="mailto:camila.aguilera@upsur.cl">
+<span class="material-symbols-outlined text-[18px] text-primary">mail</span>
+                Correo Institucional
+              </a>
+<a class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-label-md font-label-md text-on-surface hover:bg-surface-container-low transition-colors" href="tel:+56984321098">
+<span class="material-symbols-outlined text-[18px] text-primary">call</span>
+                Teléfono
+              </a>
+</div>
+</div>
+<!-- Academic & Attendance Summary -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Attendance Card -->
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+<div class="flex items-center justify-between mb-3">
+<span class="text-label-lg font-label-lg text-on-surface">Historial de Asistencia</span>
+<span class="px-2.5 py-0.5 rounded-lg text-label-md font-label-md bg-error-container text-on-error-container tabular-nums" id="detailAttendance">68% Global</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-3">Inasistencias recientes registradas:</p>
+<ul class="flex flex-col gap-2 text-body-sm font-body-sm">
+<li class="flex items-center justify-between py-1.5 px-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant">
+<span class="text-on-surface font-medium">MAT-101 Cálculo Diferencial</span>
+<span class="text-error font-semibold tabular-nums">64% (6 faltas)</span>
+</li>
+<li class="flex items-center justify-between py-1.5 px-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant">
+<span class="text-on-surface font-medium">INF-102 Programación I</span>
+<span class="text-on-tertiary-fixed-variant font-semibold tabular-nums">72% (4 faltas)</span>
+</li>
+</ul>
+</div>
+<!-- Grades Card -->
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+<div class="flex items-center justify-between mb-3">
+<span class="text-label-lg font-label-lg text-on-surface">Notas Parciales (1.0 – 7.0)</span>
+<span class="px-2.5 py-0.5 rounded-lg text-label-md font-label-md bg-tertiary-fixed text-on-tertiary-fixed-variant tabular-nums" id="detailGPA">Promedio: 3.6</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-3">Evaluaciones bajo nota mínima de aprobación (4.0):</p>
+<ul class="flex flex-col gap-2 text-body-sm font-body-sm">
+<li class="flex items-center justify-between py-1.5 px-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant">
+<span class="text-on-surface font-medium">MAT-101 Certamen 1</span>
+<span class="text-error font-semibold tabular-nums">3.1</span>
+</li>
+<li class="flex items-center justify-between py-1.5 px-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant">
+<span class="text-on-surface font-medium">FIS-101 Mecánica Clásica</span>
+<span class="text-on-tertiary-fixed-variant font-semibold tabular-nums">3.8</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Alert Management Form -->
+<div class="pt-4 border-t border-outline-variant flex flex-col gap-4">
+<h3 class="text-title-md font-title-md text-on-surface">Gestión de Alerta Temprana</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="alertStatusSelect">Estado de la alerta</label>
+<select class="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-xl text-body-md font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" id="alertStatusSelect">
+<option selected="" value="Pendiente">Pendiente</option>
+<option value="Contactado">Contactado</option>
+<option value="En Tutoría">En Tutoría</option>
+<option value="Resuelto">Resuelto</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="observationsInput">Observaciones del seguimiento</label>
+<textarea class="w-full p-3 bg-surface-container-lowest border border-outline-variant rounded-xl text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" id="observationsInput" placeholder="Registre acuerdos, motivos declarados por el estudiante o acciones de acompañamiento..." rows="4">Estudiante presenta dificultades en cálculo diferencial y ha faltado a las últimas 3 sesiones de cátedra. Se requiere contacto telefónico y derivación a tutoría par.</textarea>
+</div>
+<div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+<button class="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-colors inline-flex items-center gap-2" id="saveActionBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">forward_to_inbox</span>
+                Derivar a Tutoría Pedagógica
+              </button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<script>
+    const studentsData = {
+      camila: {
+        name: "Camila Aguilera Paredes",
+        meta: "RUT: 21.483.920-4 · camila.aguilera@upsur.cl",
+        career: "Ing. Civil Informática — 1° Año, Plan 2024",
+        attendance: "68% Global",
+        gpa: "Promedio: 3.6",
+        status: "Pendiente",
+        obs: "Estudiante presenta dificultades en cálculo diferencial y ha faltado a las últimas 3 sesiones de cátedra. Se requiere contacto telefónico y derivación a tutoría par."
+      },
+      matias: {
+        name: "Matías Rojas Valdivia",
+        meta: "RUT: 21.612.045-K · matias.rojas@upsur.cl",
+        career: "Ing. Civil Informática — 1° Año, Plan 2024",
+        attendance: "86% Global",
+        gpa: "Promedio: 3.7",
+        status: "Contactado",
+        obs: "Se envió correo institucional el 12/04. Estudiante responde confirmando asistencia a horario de consulta."
+      },
+      valentina: {
+        name: "Valentina Soto Morales",
+        meta: "RUT: 21.309.811-2 · valentina.soto@upsur.cl",
+        career: "Ing. Civil Informática — 1° Año, Plan 2024",
+        attendance: "71% Global",
+        gpa: "Promedio: 4.5",
+        status: "En Tutoría",
+        obs: "Derivada a tutoría de nivelación académica los días miércoles a las 15:00 hrs."
+      },
+      benjamin: {
+        name: "Benjamín Castro Herrera",
+        meta: "RUT: 21.745.118-9 · benjamin.castro@upsur.cl",
+        career: "Ing. Civil Informática — 1° Año, Plan 2024",
+        attendance: "90% Global",
+        gpa: "Promedio: 4.3",
+        status: "Resuelto",
+        obs: "Estudiante superó evaluación recuperativa y regularizó su asistencia."
+      }
+    };
+
+    const studentCards = document.querySelectorAll('.student-card');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const searchInput = document.getElementById('studentSearch');
+
+    studentCards.forEach(card => {
+      card.addEventListener('click', () => {
+        studentCards.forEach(c => {
+          c.classList.remove('bg-surface-container-low', 'border-2', 'border-primary-container');
+          c.classList.add('bg-surface-container-lowest', 'border', 'border-outline-variant');
+        });
+        card.classList.remove('bg-surface-container-lowest', 'border', 'border-outline-variant');
+        card.classList.add('bg-surface-container-low', 'border-2', 'border-primary-container');
+
+        const data = studentsData[card.dataset.studentId];
+        if (data) {
+          document.getElementById('detailName').textContent = data.name;
+          document.getElementById('detailMeta').textContent = data.meta;
+          document.getElementById('detailCareer').textContent = data.career;
+          document.getElementById('detailAttendance').textContent = data.attendance;
+          document.getElementById('detailGPA').textContent = data.gpa;
+          document.getElementById('alertStatusSelect').value = data.status;
+          document.getElementById('observationsInput').value = data.obs;
+        }
+      });
+    });
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-primary-container', 'text-on-primary');
+          b.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        });
+        btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        btn.classList.add('bg-primary-container', 'text-on-primary');
+
+        const filter = btn.dataset.filter;
+        studentCards.forEach(card => {
+          if (filter === 'Todos' || card.dataset.status === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase();
+      studentCards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(q) ? 'block' : 'none';
+      });
+    });
+  </script>
+</body></html>

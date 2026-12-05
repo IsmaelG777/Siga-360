@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIGA 360 - Simulador de Horarios</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#f8f9ff",
+            "tertiary-fixed": "#ffddb8",
+            "surface-container-highest": "#d3e4fe",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed-variant": "#653e00",
+            "error-container": "#ffdad6",
+            "inverse-surface": "#213145",
+            "tertiary-container": "#5c3800",
+            "on-primary-fixed": "#00164e",
+            "on-secondary": "#ffffff",
+            "on-primary-container": "#90a8ff",
+            "primary-fixed-dim": "#b6c4ff",
+            "inverse-primary": "#b6c4ff",
+            "surface-container-high": "#dce9ff",
+            "on-secondary-container": "#00714d",
+            "secondary": "#006c49",
+            "tertiary": "#3e2400",
+            "outline": "#757682",
+            "primary": "#00236f",
+            "error": "#ba1a1a",
+            "surface-tint": "#4059aa",
+            "surface-container": "#e5eeff",
+            "on-primary": "#ffffff",
+            "secondary-container": "#6cf8bb",
+            "surface-container-lowest": "#ffffff",
+            "surface-variant": "#d3e4fe",
+            "surface-container-low": "#eff4ff",
+            "on-tertiary-container": "#ef9900",
+            "on-background": "#0b1c30",
+            "surface-dim": "#cbdbf5",
+            "secondary-fixed-dim": "#4edea3",
+            "on-surface-variant": "#444651",
+            "secondary-fixed": "#6ffbbe",
+            "primary-container": "#1e3a8a",
+            "on-surface": "#0b1c30",
+            "primary-fixed": "#dce1ff",
+            "surface-bright": "#f8f9ff",
+            "tertiary-fixed-dim": "#ffb95f",
+            "on-tertiary-fixed": "#2a1700",
+            "on-error-container": "#93000a",
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#002113",
+            "outline-variant": "#c5c5d3",
+            "on-primary-fixed-variant": "#264191",
+            "inverse-on-surface": "#eaf1ff",
+            "on-secondary-fixed-variant": "#005236",
+            "background": "#f8f9ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "label-lg": ["Inter"],
+            "display-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "display-lg-mobile": ["Inter"],
+            "headline-md": ["Inter"],
+            "label-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline w-64 h-screen sticky top-0 shrink-0 hidden md:flex flex-col justify-between py-6 px-4">
+<div class="flex flex-col gap-8">
+<!-- Header -->
+<div class="flex items-center gap-3 px-2">
+<img class="w-10 h-10 rounded-xl object-cover border border-outline-variant bg-surface-container-low shrink-0" data-alt="Minimalist institutional university crest emblem for Universidad Politécnica del Sur featuring clean geometric lines in deep navy blue and white, flat vector style on a crisp white background, modern academic branding." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8uoTo2B9ohwo6VTV4nihooXZBhTq3qMhm_aT4AP-aXOk_G0gvruGpdgRnbBqjlofNvMTKTCFSOiePrFJe73Vsm_UaUb3e9xdY69HKAm_zumh0mJlamFcklNFZm3E4In0hlpvGzOFJRvmqshtGk7WhcROcd7FI-mMlNqVh2VfCd_urMB-8MiZPB50gjSpKnlqYXgeoAXW_g0HScMyvOLLYBxXKSgHaKxjCrsdMRbo"/>
+<div class="flex flex-col">
+<span class="text-title-md font-title-md text-primary dark:text-inverse-primary leading-tight">Portal Estudiante</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant leading-tight">Universidad Politécnica del Sur</span>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Navegación Principal" class="flex flex-col gap-1.5">
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">app_registration</span>
+<span>Inscripción de Asignaturas</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-r-lg text-label-lg font-label-lg text-primary dark:text-inverse-primary font-bold border-l-4 border-primary dark:border-inverse-primary pl-3 bg-surface-container-low/60 hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<span>Simulador de Horarios</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+<span>Certificados Digitales</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Academic Summary Card -->
+<div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-on-surface-variant">CARRERA ACTIVA</span>
+<span class="text-label-sm font-label-sm text-primary bg-primary-fixed px-1.5 py-0.5 rounded-lg tabular-nums">PLAN 2024</span>
+</div>
+<span class="text-label-lg font-label-lg text-on-surface font-semibold">Ing. Civil Informática</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant tabular-nums">Créditos inscritos: 22 / 30</span>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline sticky top-0 z-30 h-16 flex items-center">
+<div class="flex justify-between items-center w-full px-6 max-w-7xl mx-auto">
+<!-- Left: Brand & Breadcrumb -->
+<div class="flex items-center gap-4 min-w-0">
+<span class="text-title-lg font-title-lg text-primary dark:text-inverse-primary font-bold tracking-tight shrink-0">SIGA 360</span>
+<span class="h-4 w-px bg-outline-variant hidden sm:inline-block"></span>
+<nav aria-label="Breadcrumb" class="hidden lg:flex items-center gap-1.5 text-body-sm font-body-sm text-on-surface-variant truncate">
+<span>Portal Estudiante</span>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<span>Universidad Politécnica del Sur</span>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<span class="text-on-surface font-medium">Simulador de Horarios</span>
+</nav>
+</div>
+<!-- Right: Period Indicator, Trailing Actions & Avatar -->
+<div class="flex items-center gap-3 shrink-0">
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-label-md font-label-md text-on-surface tabular-nums">Período 2026-I</span>
+</div>
+<button aria-label="Notificaciones" class="relative p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span>
+</button>
+<button aria-label="Ayuda" class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]">help</span>
+</button>
+<div class="h-6 w-px bg-outline-variant mx-1"></div>
+<div class="flex items-center gap-2.5">
+<img alt="Avatar del estudiante" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="Clean professional headshot portrait of a university student in smart casual attire, soft natural daylight, neutral light gray background, friendly and focused expression, modern corporate academic style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6_gzgCJGWI3wQIHChHe02D946LNVc6TPaTxTHTeSp3tg5JTlaQXZ9BTeFSy6ezqgmnTCE4hRn8q4LtubNbBBvU0n3LZd4-WSFsnB-d3sPaRv6Hhkt148K0vPPxmlNuQLDyfiUBUrsHDH9MDcgApobaSJL78tTB97XiKJTQIhN_os-QyRxCRSYjJwTJ2jkMrSFE6rZEUkLR_d28xrGUShnEuOaaqgwGBfMwQdQWu8"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 w-full max-w-[1440px] mx-auto px-6 py-6 flex flex-col gap-6">
+<!-- Simulator Header & Draft Tabs -->
+<section class="flex flex-col gap-4">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="flex flex-col gap-1">
+<h1 class="text-headline-md font-headline-md text-on-surface">Simulador de Horarios</h1>
+<p class="text-body-md font-body-md text-on-surface-variant">Planifica y valida tus combinaciones de asignaturas sin topes horarios antes de la inscripción oficial.</p>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary-container hover:bg-primary text-on-primary text-label-lg font-label-lg transition-colors duration-150" id="save-draft-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Guardar Borrador</span>
+</button>
+</div>
+</div>
+<!-- Drafts Bar -->
+<div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-b border-outline-variant">
+<div aria-label="Borradores guardados" class="flex items-center gap-1" role="tablist">
+<button aria-selected="true" class="draft-tab px-4 py-2.5 text-label-lg font-label-lg text-primary font-bold border-b-2 border-primary transition-colors duration-150" data-draft="1" role="tab" type="button">
+              Borrador 1
+            </button>
+<button aria-selected="false" class="draft-tab px-4 py-2.5 text-label-lg font-label-lg text-on-surface-variant hover:text-on-surface border-b-2 border-transparent transition-colors duration-150" data-draft="2" role="tab" type="button">
+              Borrador 2
+            </button>
+<button aria-selected="false" class="draft-tab px-4 py-2.5 text-label-lg font-label-lg text-on-surface-variant hover:text-on-surface border-b-2 border-transparent transition-colors duration-150" data-draft="3" role="tab" type="button">
+              Borrador 3
+            </button>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 mb-1.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface text-label-md font-label-md hover:bg-surface-container-low transition-colors duration-150" id="new-draft-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>+ Nuevo Borrador</span>
+</button>
+</div>
+</section>
+<!-- 12-Column Split Grid: Left Course Finder (4 cols) + Right Weekly Grid (8 cols) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Panel: Buscador de Asignaturas (4 cols) -->
+<div class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-full p-5 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="text-title-md font-title-md text-on-surface">Buscador de Asignaturas</h2>
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums" id="course-count">4 secciones</span>
+</div>
+<!-- Search Input -->
+<div class="relative">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-10 pr-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-xl text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" id="course-search" placeholder="Buscar asignatura o código..." type="text"/>
+</div>
+<!-- Filters: Jornada & Campus -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-1.5 bg-surface-container-low p-1 rounded-xl border border-outline-variant">
+<button class="jornada-btn flex-1 py-1.5 px-2 rounded-lg text-label-md font-label-md bg-surface-container-lowest text-primary font-semibold border border-outline-variant/60 transition-colors" data-jornada="Todas" type="button">Todas</button>
+<button class="jornada-btn flex-1 py-1.5 px-2 rounded-lg text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-jornada="Diurna" type="button">Diurna</button>
+<button class="jornada-btn flex-1 py-1.5 px-2 rounded-lg text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-jornada="Vespertina" type="button">Vespertina</button>
+</div>
+<select aria-label="Filtrar por Campus" class="w-full py-2 px-3 bg-surface-container-lowest border border-outline-variant rounded-xl text-body-md font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="campus-filter">
+<option value="Todos">Todos los Campus</option>
+<option value="Campus Central">Campus Central</option>
+<option value="Sede Sur">Sede Sur</option>
+</select>
+</div>
+<!-- Course Cards List -->
+<div class="flex flex-col gap-3 max-h-[620px] overflow-y-auto pr-1" id="course-list">
+<!-- Card 1: INF-302 -->
+<article class="course-card p-4 rounded-xl border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low/50 transition-colors flex flex-col gap-2.5" data-campus="Campus Central" data-code="INF-302" data-jornada="Diurna" data-selected="true">
+<div class="flex items-start justify-between gap-2">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="text-label-md font-label-md text-primary font-semibold tabular-nums">INF-302</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant bg-surface-container-low px-1.5 py-0.5 rounded-lg tabular-nums">Sec. 001</span>
+</div>
+<h3 class="text-title-md font-title-md text-on-surface leading-snug mt-0.5">Ingeniería de Requisitos</h3>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg text-label-sm font-label-sm bg-secondary-container/40 text-on-secondary-container shrink-0">Cupos disponibles</span>
+</div>
+<div class="flex flex-col gap-1 text-body-sm font-body-sm text-on-surface-variant">
+<div class="flex items-center gap-1.5 tabular-nums">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>Lun 08:30 - 10:00 • Jue 08:30 - 10:00</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Sala B-204 • Campus Central</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">person</span>
+<span>Prof. Carolina Méndez</span>
+</div>
+</div>
+<div class="pt-1 flex justify-end">
+<button class="toggle-course-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-label-md font-label-md border border-error/40 text-error hover:bg-error-container/30 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+<span>Quitar del horario</span>
+</button>
+</div>
+</article>
+<!-- Card 2: MAT-204 -->
+<article class="course-card p-4 rounded-xl border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low/50 transition-colors flex flex-col gap-2.5" data-campus="Campus Central" data-code="MAT-204" data-jornada="Diurna" data-selected="true">
+<div class="flex items-start justify-between gap-2">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="text-label-md font-label-md text-primary font-semibold tabular-nums">MAT-204</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant bg-surface-container-low px-1.5 py-0.5 rounded-lg tabular-nums">Sec. 002</span>
+</div>
+<h3 class="text-title-md font-title-md text-on-surface leading-snug mt-0.5">Estadística Aplicada</h3>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant shrink-0">Pocos cupos</span>
+</div>
+<div class="flex flex-col gap-1 text-body-sm font-body-sm text-on-surface-variant">
+<div class="flex items-center gap-1.5 tabular-nums">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>Mié 10:15 - 11:45 • Vie 10:15 - 11:45</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Sala A-102 • Campus Central</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">person</span>
+<span>Prof. RodrigoValenzuela</span>
+</div>
+</div>
+<div class="pt-1 flex justify-end">
+<button class="toggle-course-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-label-md font-label-md border border-error/40 text-error hover:bg-error-container/30 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+<span>Quitar del horario</span>
+</button>
+</div>
+</article>
+<!-- Card 3: INF-310 -->
+<article class="course-card p-4 rounded-xl border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low/50 transition-colors flex flex-col gap-2.5" data-campus="Sede Sur" data-code="INF-310" data-jornada="Diurna" data-selected="true">
+<div class="flex items-start justify-between gap-2">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="text-label-md font-label-md text-primary font-semibold tabular-nums">INF-310</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant bg-surface-container-low px-1.5 py-0.5 rounded-lg tabular-nums">Sec. 001</span>
+</div>
+<h3 class="text-title-md font-title-md text-on-surface leading-snug mt-0.5">Arquitectura de Software</h3>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg text-label-sm font-label-sm bg-secondary-container/40 text-on-secondary-container shrink-0">Cupos disponibles</span>
+</div>
+<div class="flex flex-col gap-1 text-body-sm font-body-sm text-on-surface-variant">
+<div class="flex items-center gap-1.5 tabular-nums">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>Mar 14:30 - 16:00 • Mié 10:15 - 11:45</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Lab. Redes 3 • Sede Sur</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">person</span>
+<span>Prof. Felipe Araya</span>
+</div>
+</div>
+<div class="pt-1 flex justify-end">
+<button class="toggle-course-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-label-md font-label-md border border-error/40 text-error hover:bg-error-container/30 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+<span>Quitar del horario</span>
+</button>
+</div>
+</article>
+<!-- Card 4: ING-201 -->
+<article class="course-card p-4 rounded-xl border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low/50 transition-colors flex flex-col gap-2.5" data-campus="Sede Sur" data-code="ING-201" data-jornada="Vespertina" data-selected="false">
+<div class="flex items-start justify-between gap-2">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="text-label-md font-label-md text-primary font-semibold tabular-nums">ING-201</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant bg-surface-container-low px-1.5 py-0.5 rounded-lg tabular-nums">Sec. 003</span>
+</div>
+<h3 class="text-title-md font-title-md text-on-surface leading-snug mt-0.5">Inglés Técnico II</h3>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg text-label-sm font-label-sm bg-error-container text-on-error-container shrink-0">Sin cupos</span>
+</div>
+<div class="flex flex-col gap-1 text-body-sm font-body-sm text-on-surface-variant">
+<div class="flex items-center gap-1.5 tabular-nums">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>Jue 18:00 - 19:30 • Sáb 10:15 - 11:45</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Sala C-301 • Sede Sur</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">person</span>
+<span>Prof. Andrea Silva</span>
+</div>
+</div>
+<div class="pt-1 flex justify-end">
+<button class="toggle-course-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-label-md font-label-md bg-primary-container text-on-primary hover:bg-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Agregar al horario</span>
+</button>
+</div>
+</article>
+</div>
+</div>
+<!-- Right Panel: Grilla Semanal de Horario (8 cols) -->
+<div class="lg:col-span-8 flex flex-col gap-4">
+<!-- Conflict Alert Banner -->
+<div class="p-4 rounded-xl bg-error-container/50 border border-error/40 flex items-start gap-3" id="conflict-banner" role="alert">
+<span class="material-symbols-outlined text-[22px] text-error shrink-0 mt-0.5">warning</span>
+<div class="flex flex-col gap-0.5">
+<span class="text-label-lg font-label-lg text-on-error-container font-semibold">Tope de horario detectado</span>
+<p class="text-body-md font-body-md text-on-error-container tabular-nums">
+                Tope de horario detectado: <strong>INF-310 (Sec. 001)</strong> se solapa con <strong>MAT-204 (Sec. 002)</strong> el Miércoles 10:15 - 11:45 hrs.
+              </p>
+</div>
+</div>
+<!-- Weekly Schedule Grid Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-full overflow-hidden">
+<div class="px-5 py-4 border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">calendar_month</span>
+<h2 class="text-title-md font-title-md text-on-surface">Grilla Semanal — Borrador 1</h2>
+</div>
+<div class="flex items-center gap-4 text-label-md font-label-md text-on-surface-variant">
+<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>3 asignaturas</span>
+<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-error"></span>1 tope</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full border-collapse min-w-[760px]">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="w-28 py-3 px-3 text-left text-label-md font-label-md text-on-surface-variant border-r border-outline-variant">Hora</th>
+<th class="py-3 px-3 text-center text-label-md font-label-md text-on-surface border-r border-outline-variant">Lunes</th>
+<th class="py-3 px-3 text-center text-label-md font-label-md text-on-surface border-r border-outline-variant">Martes</th>
+<th class="py-3 px-3 text-center text-label-md font-label-md text-on-surface border-r border-outline-variant">Miércoles</th>
+<th class="py-3 px-3 text-center text-label-md font-label-md text-on-surface border-r border-outline-variant">Jueves</th>
+<th class="py-3 px-3 text-center text-label-md font-label-md text-on-surface border-r border-outline-variant">Viernes</th>
+<th class="py-3 px-3 text-center text-label-md font-label-md text-on-surface">Sábado</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- 08:30 - 10:00 -->
+<tr class="h-24">
+<td class="px-3 py-2 text-label-md font-label-md text-on-surface-variant bg-surface-container-low/50 border-r border-outline-variant align-top tabular-nums">
+                      08:30 - 10:00
+                    </td>
+<!-- Lunes: INF-302 -->
+<td class="p-1.5 border-r border-outline-variant align-top">
+<div class="h-full p-2 rounded-lg bg-primary-fixed/60 border-l-4 border-primary-container flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-1">
+<span class="text-label-sm font-label-sm text-primary font-bold tabular-nums">INF-302</span>
+<span class="text-label-sm font-label-sm text-on-primary-fixed-variant tabular-nums">001</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface font-medium leading-tight mt-0.5">Ing. de Requisitos</p>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Sala B-204</span>
+</div>
+</td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<!-- Jueves: INF-302 -->
+<td class="p-1.5 border-r border-outline-variant align-top">
+<div class="h-full p-2 rounded-lg bg-primary-fixed/60 border-l-4 border-primary-container flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-1">
+<span class="text-label-sm font-label-sm text-primary font-bold tabular-nums">INF-302</span>
+<span class="text-label-sm font-label-sm text-on-primary-fixed-variant tabular-nums">001</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface font-medium leading-tight mt-0.5">Ing. de Requisitos</p>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Sala B-204</span>
+</div>
+</td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<td class="p-1.5"></td>
+</tr>
+<!-- 10:15 - 11:45 (CONFLICT ON WEDNESDAY) -->
+<tr class="h-24">
+<td class="px-3 py-2 text-label-md font-label-md text-on-surface-variant bg-surface-container-low/50 border-r border-outline-variant align-top tabular-nums">
+                      10:15 - 11:45
+                    </td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<!-- Miércoles: TOPE MAT-204 & INF-310 -->
+<td class="p-1.5 border-r border-outline-variant align-top bg-error-container/20">
+<div class="h-full p-2 rounded-lg bg-error-container/50 border-2 border-dashed border-error flex flex-col justify-between gap-1">
+<div class="flex items-center justify-between gap-1">
+<span class="text-label-sm font-label-sm text-on-error-container font-bold tabular-nums">MAT-204 / INF-310</span>
+<span class="px-1.5 py-0.5 rounded bg-error text-on-error text-label-sm font-label-sm leading-none">Tope</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-error-container font-medium leading-tight">Estadística / Arq. Software</p>
+<span class="text-label-sm font-label-sm text-on-error-container tabular-nums">Sec. 002 &amp; 001</span>
+</div>
+</td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<!-- Viernes: MAT-204 -->
+<td class="p-1.5 border-r border-outline-variant align-top">
+<div class="h-full p-2 rounded-lg bg-secondary-container/40 border-l-4 border-secondary flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-1">
+<span class="text-label-sm font-label-sm text-on-secondary-fixed-variant font-bold tabular-nums">MAT-204</span>
+<span class="text-label-sm font-label-sm text-on-secondary-fixed-variant tabular-nums">002</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface font-medium leading-tight mt-0.5">Estadística Aplicada</p>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Sala A-102</span>
+</div>
+</td>
+<td class="p-1.5"></td>
+</tr>
+<!-- 12:00 - 13:30 -->
+<tr class="h-24">
+<td class="px-3 py-2 text-label-md font-label-md text-on-surface-variant bg-surface-container-low/50 border-r border-outline-variant align-top tabular-nums">
+                      12:00 - 13:30
+                    </td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<td class="p-1.5"></td>
+</tr>
+<!-- 14:30 - 16:00 -->
+<tr class="h-24">
+<td class="px-3 py-2 text-label-md font-label-md text-on-surface-variant bg-surface-container-low/50 border-r border-outline-variant align-top tabular-nums">
+                      14:30 - 16:00
+                    </td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<!-- Martes: INF-310 -->
+<td class="p-1.5 border-r border-outline-variant align-top">
+<div class="h-full p-2 rounded-lg bg-surface-container-high border-l-4 border-surface-tint flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-1">
+<span class="text-label-sm font-label-sm text-primary font-bold tabular-nums">INF-310</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant tabular-nums">001</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface font-medium leading-tight mt-0.5">Arq. de Software</p>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Lab. Redes 3</span>
+</div>
+</td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<td class="p-1.5"></td>
+</tr>
+<!-- 16:15 - 17:45 -->
+<tr class="h-24">
+<td class="px-3 py-2 text-label-md font-label-md text-on-surface-variant bg-surface-container-low/50 border-r border-outline-variant align-top tabular-nums">
+                      16:15 - 17:45
+                    </td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<td class="p-1.5"></td>
+</tr>
+<!-- 18:00 - 19:30 -->
+<tr class="h-24">
+<td class="px-3 py-2 text-label-md font-label-md text-on-surface-variant bg-surface-container-low/50 border-r border-outline-variant align-top tabular-nums">
+                      18:00 - 19:30
+                    </td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<td class="p-1.5 border-r border-outline-variant"></td>
+<td class="p-1.5"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-inverse-surface text-inverse-on-surface text-body-md font-body-md border border-outline-variant" id="toast">
+<span class="material-symbols-outlined text-[20px] text-secondary-fixed">check_circle</span>
+<span id="toast-message">Borrador guardado correctamente.</span>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Draft Tabs Switching
+      const draftTabs = document.querySelectorAll('.draft-tab');
+      draftTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          draftTabs.forEach(t => {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('text-primary', 'font-bold', 'border-primary');
+            t.classList.add('text-on-surface-variant', 'border-transparent');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.remove('text-on-surface-variant', 'border-transparent');
+          tab.classList.add('text-primary', 'font-bold', 'border-primary');
+        });
+      });
+
+      // Course Filtering
+      const searchInput = document.getElementById('course-search');
+      const jornadaBtns = document.querySelectorAll('.jornada-btn');
+      const campusFilter = document.getElementById('campus-filter');
+      const courseCards = document.querySelectorAll('.course-card');
+      const courseCount = document.getElementById('course-count');
+
+      let activeJornada = 'Todas';
+
+      function filterCourses() {
+        const query = searchInput.value.toLowerCase().trim();
+        const campus = campusFilter.value;
+        let visible = 0;
+
+        courseCards.forEach(card => {
+          const text = card.textContent.toLowerCase();
+          const cardJornada = card.getAttribute('data-jornada');
+          const cardCampus = card.getAttribute('data-campus');
+
+          const matchesQuery = text.includes(query);
+          const matchesJornada = activeJornada === 'Todas' || cardJornada === activeJornada;
+          const matchesCampus = campus === 'Todos' || cardCampus === campus;
+
+          if (matchesQuery && matchesJornada && matchesCampus) {
+            card.style.display = 'flex';
+            visible++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        courseCount.textContent = `${visible} ${visible === 1 ? 'sección' : 'secciones'}`;
+      }
+
+      searchInput.addEventListener('input', filterCourses);
+      campusFilter.addEventListener('change', filterCourses);
+
+      jornadaBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeJornada = btn.getAttribute('data-jornada');
+          jornadaBtns.forEach(b => {
+            b.classList.remove('bg-surface-container-lowest', 'text-primary', 'font-semibold', 'border', 'border-outline-variant/60');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.remove('text-on-surface-variant');
+          btn.classList.add('bg-surface-container-lowest', 'text-primary', 'font-semibold', 'border', 'border-outline-variant/60');
+          filterCourses();
+        });
+      });
+
+      // Save Draft Toast
+      const saveBtn = document.getElementById('save-draft-btn');
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+
+      saveBtn.addEventListener('click', () => {
+        toastMsg.textContent = 'Borrador guardado correctamente en SIGA 360.';
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 3000);
+      });
+    });
+  </script>
+</body></html>

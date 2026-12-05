@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIGA 360 — Consola de Monitoreo Cloud y Auditoría WORM</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#dce9ff",
+            "secondary-fixed-dim": "#4edea3",
+            "surface-container-low": "#eff4ff",
+            "secondary": "#006c49",
+            "outline-variant": "#c5c5d3",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed": "#002113",
+            "tertiary-fixed": "#ffddb8",
+            "inverse-on-surface": "#eaf1ff",
+            "primary-fixed": "#dce1ff",
+            "on-tertiary-fixed-variant": "#653e00",
+            "surface": "#f8f9ff",
+            "tertiary": "#3e2400",
+            "surface-container-highest": "#d3e4fe",
+            "tertiary-container": "#5c3800",
+            "inverse-primary": "#b6c4ff",
+            "on-error": "#ffffff",
+            "on-secondary-fixed-variant": "#005236",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed-dim": "#ffb95f",
+            "outline": "#757682",
+            "surface-variant": "#d3e4fe",
+            "on-surface-variant": "#444651",
+            "on-secondary-container": "#00714d",
+            "primary-fixed-dim": "#b6c4ff",
+            "surface-tint": "#4059aa",
+            "primary-container": "#1e3a8a",
+            "surface-bright": "#f8f9ff",
+            "on-background": "#0b1c30",
+            "surface-container": "#e5eeff",
+            "error": "#ba1a1a",
+            "surface-dim": "#cbdbf5",
+            "on-primary": "#ffffff",
+            "on-primary-fixed-variant": "#264191",
+            "on-surface": "#0b1c30",
+            "on-tertiary-fixed": "#2a1700",
+            "on-tertiary": "#ffffff",
+            "error-container": "#ffdad6",
+            "primary": "#00236f",
+            "secondary-container": "#6cf8bb",
+            "background": "#f8f9ff",
+            "secondary-fixed": "#6ffbbe",
+            "inverse-surface": "#213145",
+            "on-tertiary-container": "#ef9900",
+            "on-primary-fixed": "#00164e",
+            "on-primary-container": "#90a8ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "label-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "label-md": ["Inter"],
+            "display-lg-mobile": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "display-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline sticky top-0 z-30">
+<div class="flex justify-between items-center w-full px-6 h-16 max-w-full mx-auto">
+<div class="flex items-center gap-3">
+<button aria-label="Abrir menú lateral" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-150" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-title-lg font-title-lg font-bold text-primary dark:text-inverse-primary tracking-tight">SIGA 360</span>
+<span class="hidden sm:inline-block h-4 w-px bg-outline-variant mx-1"></span>
+<span class="hidden sm:inline-block text-label-md font-label-md text-on-surface-variant">Universidad Politécnica del Sur</span>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Notificaciones" class="relative p-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary"></span>
+</button>
+<button aria-label="Ayuda" class="p-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-6 w-px bg-outline-variant mx-1"></div>
+<div class="flex items-center gap-2.5 pl-1">
+<img alt="Avatar de Administrador de TI" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="Clean institutional corporate headshot portrait of a senior university IT administrator wearing a navy blazer and crisp white shirt against a soft light-gray studio background, natural even lighting, calm authoritative expression, high-key minimalist light-mode aesthetic matching a modern academic technology platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGL_Lt1sB4rlFqxp9zRvETs5Ej6fV3BbKHey3C2pAMb1acODNlDg3uD0E3TT8BTQRSgV2THNNLsFg4WNemnZcz5ae0o4lWxMRjE8NNpeVZO2ExpGurbfnYs4Svl14eRWot9mRCjYH4qjdvsxLznC_v6k618p-gAAT-DphY1hLe_PZ4plmjfDTAwbq7RBVK4V-De1lWeoCPzyBIBTq8_UnSTdKYQqoE5J8i_K6SVCY"/>
+<div class="hidden md:flex flex-col text-left">
+<span class="text-label-md font-label-md text-on-surface">Admin. TI</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Infraestructura</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 min-h-0">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col justify-between w-64 shrink-0 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline py-4 px-3" id="sidebar">
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-3 px-2 py-1">
+<img alt="Logo institucional Universidad Politécnica del Sur" class="w-9 h-9 rounded-lg object-cover border border-outline-variant shrink-0" data-alt="Minimalist institutional university crest logo for Universidad Politécnica del Sur featuring geometric navy blue academic shield lines on a crisp pure white background, flat vector corporate aesthetic, high-contrast clean light-mode design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMRM-C2D5EBgdxU2Tcl7w_H_xAxuIPfE_P1KCIVJWRyOQQcsjftf5lhurDVxvxTLVaIFV4boA_QOvO8_edaklfb5GI7IpHHQd9mKR4gbiMoXd7EF8PVSZTsyi5mZWs2RDSLx6sjes0tSVhnZGvsUZWSjRZd3liudGBshpfEBKqGbq420GxKFkJcn-uUrmPhO9smX_8oyjfO54Mo0Fx45pRepfmXsRxXU_ll09yjkg"/>
+<div class="flex flex-col min-w-0">
+<span class="text-title-lg font-title-lg font-bold text-primary dark:text-inverse-primary truncate">SIGA 360</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant truncate">Consola de Administración TI</span>
+</div>
+</div>
+<nav aria-label="Navegación principal" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-label-lg font-label-lg text-primary dark:text-inverse-primary font-semibold border-l-2 border-primary dark:border-inverse-primary pl-3 bg-surface-container-low transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">cloud_queue</span>
+<span>Monitoreo Cloud</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#audit-logs">
+<span class="material-symbols-outlined text-[20px]">history_edu</span>
+<span>Logs de Auditoría WORM</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">shield_lock</span>
+<span>Seguridad y Accesos</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Configuración</span>
+</a>
+</nav>
+</div>
+<div class="px-3 py-3 rounded-xl bg-surface-container-low border border-outline-variant">
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-label-sm font-label-sm text-on-surface">CLÚSTER UPS-PROD-01</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant tabular-nums">v4.18.2 · Región us-east-1</p>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-[1440px] mx-auto w-full flex flex-col gap-6">
+<!-- 1. Cabecera técnica -->
+<section class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-2 border-b border-outline-variant">
+<div class="flex flex-col gap-1">
+<h1 class="text-headline-md font-headline-md text-on-surface">Consola de Monitoreo Cloud y Auditoría WORM</h1>
+<div class="flex flex-wrap items-center gap-2 text-body-md font-body-md text-on-surface-variant">
+<span class="inline-flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span>Telemetría en tiempo real activa</span>
+</span>
+<span>·</span>
+<span class="tabular-nums">Última sincronización: 14:32:08 UTC-3</span>
+</div>
+</div>
+<div class="flex items-center gap-2 self-start md:self-center">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-primary-fixed text-on-primary-fixed-variant border border-outline-variant text-label-md font-label-md">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span>Entorno de Producción</span>
+</span>
+</div>
+</section>
+<!-- 2. Mitad superior — Métricas en tiempo real -->
+<section aria-label="Métricas en tiempo real" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Tarjeta 1: Usuarios Concurrentes -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-full p-6 flex flex-col justify-between gap-4">
+<div class="flex items-start justify-between gap-3">
+<div class="flex flex-col gap-1">
+<span class="text-label-md font-label-md text-on-surface-variant">Usuarios Concurrentes</span>
+<h2 class="text-title-lg font-title-lg text-on-surface tabular-nums">12.450 / 14.400 usuarios simultáneos</h2>
+</div>
+<div class="p-2 rounded-xl bg-surface-container-low text-primary">
+<span class="material-symbols-outlined text-[20px]">group</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between text-label-md font-label-md">
+<span class="text-on-surface-variant">Capacidad utilizada</span>
+<span class="text-primary font-semibold tabular-nums">86.5%</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container-low rounded-full overflow-hidden border border-outline-variant">
+<div class="h-full bg-primary-container rounded-full" style="width: 86.5%;"></div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant text-body-sm font-body-sm">
+<span class="inline-flex items-center gap-1 text-secondary font-medium">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span>+4.2% vs. hora anterior</span>
+</span>
+<span class="text-on-surface-variant tabular-nums">Pico hoy: 13.120</span>
+</div>
+</article>
+<!-- Tarjeta 2: Consumo de CPU y Memoria en tiempo real -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-full p-6 flex flex-col justify-between gap-4">
+<div class="flex items-start justify-between gap-3">
+<div class="flex flex-col gap-1">
+<span class="text-label-md font-label-md text-on-surface-variant">Consumo de CPU y Memoria</span>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-secondary-container text-on-secondary-container text-label-md font-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Autoescalado Cloud Activo</span>
+</span>
+</div>
+</div>
+<div class="flex items-center gap-3 text-label-sm font-label-sm">
+<span class="inline-flex items-center gap-1 text-primary">
+<span class="w-2.5 h-0.5 bg-primary inline-block"></span>
+<span>CPU 64%</span>
+</span>
+<span class="inline-flex items-center gap-1 text-secondary">
+<span class="w-2.5 h-0.5 bg-secondary inline-block"></span>
+<span>RAM 72%</span>
+</span>
+</div>
+</div>
+<!-- Gráfico SVG de líneas diferenciadas -->
+<div class="w-full h-24 bg-surface-container-low rounded-xl border border-outline-variant p-2 flex items-center">
+<svg aria-label="Gráfico de consumo de CPU y RAM en tiempo real" class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 320 70">
+<!-- Grid lines -->
+<line stroke="#c5c5d3" stroke-dasharray="3 3" stroke-width="0.6" x1="0" x2="320" y1="18" y2="18"></line>
+<line stroke="#c5c5d3" stroke-dasharray="3 3" stroke-width="0.6" x1="0" x2="320" y1="36" y2="36"></line>
+<line stroke="#c5c5d3" stroke-dasharray="3 3" stroke-width="0.6" x1="0" x2="320" y1="54" y2="54"></line>
+<!-- RAM line (Secondary / Green) -->
+<polyline fill="none" points="0,32 32,28 64,30 96,24 128,26 160,21 192,23 224,19 256,22 288,18 320,20" stroke="#006c49" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></polyline>
+<!-- CPU line (Primary / Navy) -->
+<polyline fill="none" points="0,48 32,44 64,46 96,38 128,42 160,34 192,37 224,31 256,35 288,28 320,26" stroke="#00236f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></polyline>
+</svg>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant text-body-sm font-body-sm">
+<span class="text-on-surface font-medium tabular-nums">12 nodos activos</span>
+<span class="text-on-surface-variant">Balanceo automático · 24 vCPU</span>
+</div>
+</article>
+<!-- Tarjeta 3: Estado del SLA -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-full p-6 flex flex-col justify-between gap-4 md:col-span-2 xl:col-span-1">
+<div class="flex items-start justify-between gap-3">
+<div class="flex flex-col gap-1">
+<span class="text-label-md font-label-md text-on-surface-variant">Estado del SLA</span>
+<h2 class="text-title-lg font-title-lg text-on-surface tabular-nums">Disponibilidad 99.9%</h2>
+</div>
+<div class="p-2 rounded-xl bg-secondary-container text-on-secondary-container">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-low border border-outline-variant">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0"></span>
+<div class="flex flex-col">
+<span class="text-label-lg font-label-lg text-on-surface">Estado operativo saludable</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Todos los microservicios académicos responden &lt; 45 ms</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Tiempo de actividad mensual</span>
+<span class="text-on-surface font-medium tabular-nums">43.156 / 43.200 min</span>
+</div>
+</article>
+</section>
+<!-- 3. Mitad inferior — Tabla de "Logs de Auditoría Inalterables" -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-full overflow-hidden flex flex-col" id="audit-logs">
+<!-- Header de la tabla -->
+<div class="p-6 border-b border-outline-variant flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div class="flex flex-wrap items-center gap-3">
+<h2 class="text-title-lg font-title-lg text-on-surface">Logs de Auditoría Inalterables</h2>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant text-label-md font-label-md">
+<span class="material-symbols-outlined text-[15px]">lock</span>
+<span>WORM · Solo Lectura</span>
+</span>
+</div>
+<div class="relative w-full sm:w-72">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-9 pr-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-xl text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" id="log-search" placeholder="Buscar por RUT, acción o IP..." type="text"/>
+</div>
+</div>
+<!-- Tabla responsiva -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant text-label-md font-label-md text-on-surface-variant">
+<th class="py-3 px-6" scope="col">Fecha/Hora</th>
+<th class="py-3 px-6" scope="col">RUT Usuario</th>
+<th class="py-3 px-6" scope="col">Acción</th>
+<th class="py-3 px-6" scope="col">Dirección IP</th>
+<th class="py-3 px-6 text-right" scope="col">Detalle</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant text-body-md font-body-md" id="audit-table-body">
+<!-- Fila 1 (Expandida por defecto como ejemplo) -->
+<tr class="log-row bg-surface-container-low/50 hover:bg-surface-container-low transition-colors duration-150" data-search="2025-05-14 14:31:52 18.452.910-k cierre de acta 190.162.44.18">
+<td class="py-3.5 px-6 tabular-nums text-on-surface-variant whitespace-nowrap">2025-05-14 14:31:52</td>
+<td class="py-3.5 px-6 tabular-nums font-medium text-on-surface whitespace-nowrap">18.452.910-K</td>
+<td class="py-3.5 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-primary-fixed text-on-primary-fixed-variant text-label-md font-label-md">
+                    Cierre de Acta
+                  </span>
+</td>
+<td class="py-3.5 px-6 tabular-nums text-on-surface-variant whitespace-nowrap">190.162.44.18</td>
+<td class="py-3.5 px-6 text-right">
+<button aria-expanded="true" aria-label="Contraer detalle técnico" class="toggle-detail-btn p-1.5 rounded-lg text-primary hover:bg-surface-container-high transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px] transition-transform duration-150 rotate-180">expand_more</span>
+</button>
+</td>
+</tr>
+<tr class="detail-row bg-surface-container-low">
+<td class="px-6 py-4 border-t border-outline-variant" colspan="5">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 bg-surface-container-lowest rounded-xl border border-outline-variant">
+<div class="flex flex-col gap-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant">HASH SHA-256</span>
+<span class="text-body-sm font-body-sm text-on-surface tabular-nums break-all font-mono">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant">NODO CLOUD</span>
+<span class="text-body-sm font-body-sm text-on-surface tabular-nums">ups-prod-node-07 (us-east-1b)</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant">MÓDULO DE ORIGEN</span>
+<span class="text-body-sm font-body-sm text-on-surface">SIGA-Calificaciones v4.18</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant">FIRMA DE INTEGRIDAD WORM</span>
+<span class="inline-flex items-center gap-1 text-body-sm font-body-sm text-secondary font-medium">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Verificada · Bloque #994120</span>
+</span>
+</div>
+</div>
+</td>
+</tr>
+<!-- Fila 2 -->
+<tr class="log-row hover:bg-surface-container-low transition-colors duration-150" data-search="2025-05-14 14:29:10 19.834.122-3 emisión certificado qr 200.54.112.9">
+<td class="py-3.5 px-6 tabular-nums text-on-surface-variant whitespace-nowrap">2025-05-14 14:29:10</td>
+<td class="py-3.5 px-6 tabular-nums font-medium text-on-surface whitespace-nowrap">19.834.122-3</td>
+<td class="py-3.5 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-secondary-container text-on-secondary-container text-label-md font-label-md">
+                    Emisión Certificado QR
+                  </span>
+</td>
+<td class="py-3.5 px-6 tabular-nums text-on-surface-variant whitespace-nowrap">200.54.112.9</td>
+<td class="py-3.5 px-6 text-right">
+<button aria-expanded="false" aria-label="Expandir detalle técnico" class="toggle-detail-btn p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px] transition-transform duration-150">expand_more</span>
+</button>
+</td>
+</tr>
+<tr class="detail-row hidden bg-surface-container-low">
+<td class="px-6 py-4 border-t border-outline-variant" colspan="5">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 bg-surface-container-lowest rounded-xl border border-outline-variant">
+<div class="flex flex-col gap-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant">HASH SHA-256</span>
+<span class="text-body-sm font-body-sm text-on-surface tabular-nums break-all font-mono">8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant">NODO CLOUD</span>
+<span class="text-body-sm font-body-sm text-on-surface tabular-nums">ups-prod-node-03 (us-east-1a)</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant">MÓDULO DE ORIGEN</span>
+<span class="text-body-sm font-body-sm text-on-surface">SIGA-Certificados v2.4</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant">FIRMA DE INTEGRIDAD WORM</span>
+<span class="inline-flex items-center gap-1 text-body-sm font-body-sm text-secondary font-medium">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Verificada · Bloque #994119</span>
+</span>
+</div>
+</div>
+</td>
+</tr>
+<!-- Fila 3 -->
+<tr class="log-row hover:bg-surface-container-low transition-colors duration-150" data-search="2025-05-14 14:25:44 16.219.805-7 inicio de sesión sso 172.16.88.104">
+<td class="py-3.5 px-6 tabular-nums text-on-surface-variant whitespace-nowrap">2025-05-14 14:25:44</td>
+<td class="py-3.5 px-6 tabular-nums font-medium text-on-surface whitespace-nowrap">16.219.805-7</td>
+<td class="py-3.5 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-surface-container-high text-on-surface text-label-md font-label-md">
+                    Inicio de Sesión SSO
+                  </span>
+</td>
+<td class="py-3.5 px-6 tabular-nums text-on-surface-variant whitespace-nowrap">172.16.88.104</td>
+<td class="py-3.5 px-6 text-right">
+<button aria-expanded="false" aria-label="Expandir detalle técnico" class="toggle-detail-btn p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px] transition-transform duration-150">expand_more</span>
+</button>
+</td>
+</tr>
+<tr class="detail-row hidden bg-surface-container-low">
+<td class="px-6 py-4 border-t border-outline-variant" colspan="5">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 bg-surface-container-lowest rounded-xl border border-outline-variant">
+<div class="flex flex-col gap-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant">HASH SHA-256</span>
+<span class="text-body-sm font-body-sm text-on-surface tabular-nums break-all font-mono">4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant">NODO CLOUD</span>
+<span class="text-body-sm font-body-sm text-on-surface tabular-nums">ups-auth-sso-02 (us-east-1c)</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant">MÓDULO DE ORIGEN</span>
+<span class="text-body-sm font-body-sm text-on-surface">SIGA-Identity SAML 2.0</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant">FIRMA DE INTEGRIDAD WORM</span>
+<span class="inline-flex items-center gap-1 text-body-sm font-body-sm text-secondary font-medium">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Verificada · Bloque #994118</span>
+</span>
+</div>
+</div>
+</td>
+</tr>
+<!-- Fila 4 -->
+<tr class="log-row hover:bg-surface-container-low transition-colors duration-150" data-search="2025-05-14 14:18:03 20.114.502-9 sincronización offline 186.103.21.77">
+<td class="py-3.5 px-6 tabular-nums text-on-surface-variant whitespace-nowrap">2025-05-14 14:18:03</td>
+<td class="py-3.5 px-6 tabular-nums font-medium text-on-surface whitespace-nowrap">20.114.502-9</td>
+<td class="py-3.5 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-md font-label-md">
+                    Sincronización Offline
+                  </span>
+</td>
+<td class="py-3.5 px-6 tabular-nums text-on-surface-variant whitespace-nowrap">186.103.21.77</td>
+<td class="py-3.5 px-6 text-right">
+<button aria-expanded="false" aria-label="Expandir detalle técnico" class="toggle-detail-btn p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px] transition-transform duration-150">expand_more</span>
+</button>
+</td>
+</tr>
+<tr class="detail-row hidden bg-surface-container-low">
+<td class="px-6 py-4 border-t border-outline-variant" colspan="5">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 bg-surface-container-lowest rounded-xl border border-outline-variant">
+<div class="flex flex-col gap-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant">HASH SHA-256</span>
+<span class="text-body-sm font-body-sm text-on-surface tabular-nums break-all font-mono">d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant">NODO CLOUD</span>
+<span class="text-body-sm font-body-sm text-on-surface tabular-nums">ups-sync-edge-05 (us-east-1b)</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant">MÓDULO DE ORIGEN</span>
+<span class="text-body-sm font-body-sm text-on-surface">SIGA-Mobile Sync Engine</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant">FIRMA DE INTEGRIDAD WORM</span>
+<span class="inline-flex items-center gap-1 text-body-sm font-body-sm text-secondary font-medium">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Verificada · Bloque #994117</span>
+</span>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<script>
+    // Toggle expanded technical detail rows
+    document.querySelectorAll('.toggle-detail-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const logRow = btn.closest('tr');
+        const detailRow = logRow.nextElementSibling;
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+
+        btn.setAttribute('aria-expanded', String(!isExpanded));
+        if (isExpanded) {
+          detailRow.classList.add('hidden');
+          icon.classList.remove('rotate-180');
+          btn.classList.remove('text-primary');
+          btn.classList.add('text-on-surface-variant');
+        } else {
+          detailRow.classList.remove('hidden');
+          icon.classList.add('rotate-180');
+          btn.classList.add('text-primary');
+          btn.classList.remove('text-on-surface-variant');
+        }
+      });
+    });
+
+    // Search filter for WORM audit logs
+    const searchInput = document.getElementById('log-search');
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('.log-row').forEach((row) => {
+        const detailRow = row.nextElementSibling;
+        const searchable = row.getAttribute('data-search') || '';
+        const matches = searchable.includes(query);
+        if (matches) {
+          row.classList.remove('hidden');
+        } else {
+          row.classList.add('hidden');
+          detailRow.classList.add('hidden');
+        }
+      });
+    });
+  </script>
+</body></html>
